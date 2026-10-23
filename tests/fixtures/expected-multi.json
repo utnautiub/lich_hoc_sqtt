@@ -1,0 +1,104 @@
+{
+ "QK-QL (d18)": {
+  "cells": 5329,
+  "sha1": "aec8361ce1df2b89f47297f43f517c5d90824c71",
+  "perClass": {
+   "QL15": 689,
+   "QK20": 689,
+   "QL16": 688,
+   "QK21": 689,
+   "QL17": 687,
+   "QK22": 685,
+   "QL18": 601,
+   "QK23": 601
+  },
+  "blocks": 7
+ },
+ "CN1 (d20)": {
+  "cells": 889,
+  "sha1": "b3627aea76339bb02e9c5632327c3fd82e01d357",
+  "perClass": {
+   "CN1A": 294,
+   "CN1B": 299,
+   "CN1C": 296
+  },
+  "blocks": 4
+ },
+ "DH30-1 (d26)": {
+  "cells": 4228,
+  "sha1": "4f225ae02ae2f776a2f9baef2dfdd5693a67803f",
+  "perClass": {
+   "ĐH30LQA": 704,
+   "ĐH30LQB": 706,
+   "ĐH30LQC": 695,
+   "ĐH30LQD": 708,
+   "ĐH30LQE": 708,
+   "ĐH30LQF": 707
+  },
+  "blocks": 7
+ },
+ "DH30-2 (d26)": {
+  "cells": 3494,
+  "sha1": "a575ff9ff3cd744045732830053403c50b123f46",
+  "perClass": {
+   "ĐH30LQG": 701,
+   "ĐH30LQH": 696,
+   "ĐH30PKA": 698,
+   "ĐH30PKB": 699,
+   "ĐH30TCM": 700
+  },
+  "blocks": 7
+ },
+ "DH31-1 (d30)": {
+  "cells": 3984,
+  "sha1": "cce9571862f8da2d1ffa85f5803e06381e775084",
+  "perClass": {
+   "ĐH31LQA": 658,
+   "ĐH31LQH": 662,
+   "ĐH31LQB": 654,
+   "ĐH31LQC": 674,
+   "ĐH31LQD": 666,
+   "ĐH31LQE": 670
+  },
+  "blocks": 7
+ },
+ "DH31-2 (d30)": {
+  "cells": 3959,
+  "sha1": "71f477d97a2ce17a860c45ca3d5d7c58e885da28",
+  "perClass": {
+   "ĐH31LQF": 654,
+   "ĐH31LQG": 652,
+   "ĐH31PKA": 656,
+   "ĐH31PKB": 663,
+   "ĐH31HQ": 664,
+   "ĐH31TCM": 670
+  },
+  "blocks": 7
+ },
+ "ĐH32 (d28) ": {
+  "cells": 7340,
+  "sha1": "76bb8fd4019c404912e8085c4d30936146141596",
+  "perClass": {
+   "ĐH32LQA": 736,
+   "ĐH32LQD": 736,
+   "ĐH32LQB": 732,
+   "ĐH32LQC": 734,
+   "ĐH32LQE": 733,
+   "ĐH32LQF": 730,
+   "ĐH32LQG": 733,
+   "ĐH32LQHQ": 731,
+   "ĐH32PKA": 736,
+   "ĐH32PKB": 739
+  },
+  "blocks": 8
+ },
+ "TCM (d20)": {
+  "cells": 1370,
+  "sha1": "a46a86fed7982406b7e72e0831b0398f7a309a38",
+  "perClass": {
+   "ĐH31TCM": 670,
+   "ĐH30TCM": 700
+  },
+  "blocks": 7
+ }
+}

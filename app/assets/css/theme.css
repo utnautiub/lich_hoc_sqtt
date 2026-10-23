@@ -1,0 +1,206 @@
+/*
+ * Phong cách lấy cảm hứng từ chanhdai.com: đơn sắc, đường kẻ mảnh, họa tiết sọc chéo, chữ Geist,
+ * nhãn/số liệu dạng mono. Ghi đè các biến chuẩn của shadcn nên vẫn đúng dù `shadcn-vue init` đã ghi đè tailwind.css.
+ *
+ *  - Sáng: trắng + đen mềm, đường kẻ xám nhạt.
+ *  - Dịu mắt (warm): nền kem ấm, đường kẻ nâu nhạt — đọc lâu đỡ mỏi.
+ *  - Tối: nền gần đen, chữ xám sáng (không dùng trắng thuần).
+ */
+:root {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --background: oklch(0.995 0 0);
+  --foreground: oklch(0.205 0 0);
+  --card: oklch(0.995 0 0);
+  --card-foreground: oklch(0.205 0 0);
+  --popover: oklch(0.995 0 0);
+  --popover-foreground: oklch(0.205 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.965 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.965 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.955 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.915 0 0);
+  --input: oklch(0.89 0 0);
+  --ring: oklch(0.65 0 0);
+  --radius: 0.625rem;
+  --edge: var(--border);
+}
+
+.warm {
+  --background: oklch(0.965 0.02 88);
+  --foreground: oklch(0.28 0.03 60);
+  --card: oklch(0.975 0.018 88);
+  --card-foreground: oklch(0.28 0.03 60);
+  --popover: oklch(0.975 0.018 88);
+  --popover-foreground: oklch(0.28 0.03 60);
+  --primary: oklch(0.3 0.04 60);
+  --primary-foreground: oklch(0.97 0.015 88);
+  --secondary: oklch(0.935 0.026 86);
+  --secondary-foreground: oklch(0.3 0.035 60);
+  --muted: oklch(0.935 0.026 86);
+  --muted-foreground: oklch(0.52 0.035 65);
+  --accent: oklch(0.925 0.03 86);
+  --accent-foreground: oklch(0.3 0.035 60);
+  --border: oklch(0.875 0.032 84);
+  --input: oklch(0.855 0.036 84);
+  --ring: oklch(0.62 0.05 70);
+}
+
+.dark {
+  --background: oklch(0.165 0 0);
+  --foreground: oklch(0.93 0 0);
+  --card: oklch(0.165 0 0);
+  --card-foreground: oklch(0.93 0 0);
+  --popover: oklch(0.2 0 0);
+  --popover-foreground: oklch(0.93 0 0);
+  --primary: oklch(0.93 0 0);
+  --primary-foreground: oklch(0.2 0 0);
+  --secondary: oklch(0.235 0 0);
+  --secondary-foreground: oklch(0.93 0 0);
+  --muted: oklch(0.235 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.26 0 0);
+  --accent-foreground: oklch(0.93 0 0);
+  --destructive: oklch(0.7 0.17 22);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.55 0 0);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+  overflow-x: clip;
+}
+
+/* ── Khung trang: hai đường kẻ dọc ở mép, như chanhdai.com ─────────────────────────────────── */
+.frame {
+  margin-inline: auto;
+  max-width: 56rem;
+  border-inline: 1px solid var(--edge);
+  background: var(--background);
+}
+
+/* Đường kẻ ngang kéo dài hết chiều rộng màn hình (vượt ra ngoài khung) */
+.screen-line-b,
+.screen-line-t {
+  position: relative;
+}
+.screen-line-b::after,
+.screen-line-t::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--edge);
+  pointer-events: none;
+}
+.screen-line-b::after {
+  bottom: 0;
+}
+.screen-line-t::before {
+  top: 0;
+}
+
+/* Họa tiết sọc chéo ngăn cách các khối */
+.hatch {
+  background-image: repeating-linear-gradient(315deg, var(--edge) 0, var(--edge) 1px, transparent 0, transparent 50%);
+  background-size: 9px 9px;
+}
+
+/* Nhãn / số liệu dạng mono */
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum';
+  letter-spacing: 0;
+}
+
+/* Ô trong biểu đồ nhiệt học kỳ */
+.heat-0 { background: var(--muted); }
+.heat-1 { background: color-mix(in oklab, var(--foreground) 22%, transparent); }
+.heat-2 { background: color-mix(in oklab, var(--foreground) 42%, transparent); }
+.heat-3 { background: color-mix(in oklab, var(--foreground) 66%, transparent); }
+.heat-4 { background: var(--foreground); }
+
+/* Màn hình cảm ứng: giữ chiều cao tối thiểu cho controls chưa khai báo kích thước.
+   Các class h-* / size-* phải được tôn trọng để tránh nút bị kéo giãn lệch hàng. */
+@media (pointer: coarse) {
+  button:not([data-compact]):not([class*='h-']):not([class*='size-']),
+  select,
+  input:not([type='checkbox']):not([type='radio']):not([class*='h-']) {
+    min-height: 2.75rem;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+}
+
+/* Các điều khiển có sẵn giữ chiều cao/kích thước do component thiết lập. */
+/* Dropdown và lịch chọn ngày tự tạo: chung đường viền, bo góc và focus ring của ứng dụng. */
+[data-app-select-trigger]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Viền của các nút dạng outline cần đủ rõ ở cả nền trắng, kem và tối. */
+[data-slot='button'].border-input,
+button.border-input {
+  border-color: color-mix(in oklab, var(--foreground) 18%, var(--border));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+
+
+/* Checkbox tự vẽ để khớp chủ đề sáng/kem/tối và có trạng thái focus rõ ràng. */
+.app-checkbox-root { align-items: flex-start; line-height: 1.4; }
+.app-checkbox-root:has(input:disabled) { cursor: not-allowed; }
+.app-checkbox-mark { box-sizing: border-box; }
+.app-checkbox-root input:checked + .app-checkbox-mark { border-color: var(--foreground); }
+.app-checkbox-root input:focus-visible + .app-checkbox-mark { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* Heatmap: cuộn ngang trên điện thoại; trên PC mỗi tuần nhận một cột bằng nhau và lấp đầy panel. */
+.heatmap-scroller { container-type: inline-size; }
+.heatmap-weeks { display: flex; width: max-content; gap: 3px; }
+.heatmap-week { display: flex; flex: 0 0 auto; flex-direction: column; gap: 3px; }
+.heatmap-month-label { display: block; height: 0.75rem; font-size: 10px; line-height: 0.75rem; white-space: nowrap; }
+.heatmap-cell { display: block; width: 11px; height: 11px; min-height: 0; padding: 0; border: 1px solid transparent; border-radius: 3px; }
+@media (min-width: 768px) {
+  .heatmap-scroller { overflow-x: hidden; }
+  .heatmap-weeks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; min-width: 0; gap: clamp(2px, 0.25vw, 4px); }
+  .heatmap-week { width: 100%; min-width: 0; flex: none; align-items: stretch; gap: clamp(2px, 0.25vw, 4px); }
+  .heatmap-month-label { width: 100%; overflow: visible; text-align: center; font-size: clamp(7px, 0.8vw, 10px); }
+  .heatmap-cell { width: min(100%, clamp(11px, 2.1cqw, 22px)); height: auto; aspect-ratio: 1; align-self: center; }
+}

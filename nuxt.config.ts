@@ -1,0 +1,84 @@
+import tailwindcss from '@tailwindcss/vite'
+
+// Ứng dụng chạy hoàn toàn ở phía trình duyệt (SPA, ssr: false) → `nuxt generate` ra file tĩnh,
+// deploy được lên Cloudflare Pages / bất kỳ máy chủ tĩnh nào. Không có backend, không gọi API.
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  ssr: false,
+  devtools: { enabled: false },
+  telemetry: false,
+
+  modules: ['shadcn-nuxt', '@vite-pwa/nuxt'],
+
+  css: [
+    // Geist (chữ chính) + Geist Mono (nhãn, số liệu): đóng gói cùng ứng dụng, không tải từ CDN nên dùng được offline
+    '@fontsource-variable/geist',
+    '@fontsource-variable/geist-mono',
+    '~/assets/css/tailwind.css',
+    '~/assets/css/theme.css',
+  ],
+  vite: { plugins: [tailwindcss()] },
+
+  shadcn: {
+    prefix: '',
+    // Thư mục component do shadcn-vue sinh ra; được giữ trong repo để không cảnh báo khi nuxt prepare chạy.
+    componentDir: '@/components/ui',
+  },
+
+  app: {
+    head: {
+      htmlAttrs: { lang: 'vi' },
+      title: 'Lịch huấn luyện',
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { name: 'theme-color', content: '#f5eddc' },
+        { name: 'description', content: 'Xem lịch học, thời khóa biểu, quản lý lớp và ghi nhận kiểm tra từ file Excel lịch huấn luyện.' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-title', content: 'Lịch học' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
+      ],
+      script: [
+        {
+          // đặt chế độ sáng/tối trước khi vẽ trang để không bị chớp
+          innerHTML: `try{var d=document.documentElement,t=localStorage.getItem('lichhoc:theme'),z=localStorage.getItem('lichhoc:scale');if(t==='dark'||(t!=='light'&&t!=='warm'&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(t==='warm')d.classList.add('warm');if(z==='sm')d.style.fontSize='93.75%';else if(z==='lg')d.style.fontSize='112.5%'}catch(e){}`,
+          tagPosition: 'head',
+        },
+      ],
+      link: [
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' },
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icons/icon-192.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/icons/apple-touch-icon.png' },
+      ],
+    },
+  },
+
+  pwa: {
+    registerType: 'autoUpdate',
+    manifest: {
+      name: 'Lịch huấn luyện',
+      short_name: 'Lịch học',
+      description: 'Xem lịch học, quản lý lớp và ghi nhận kiểm tra từ file Excel — chạy offline.',
+      lang: 'vi',
+      display: 'standalone',
+      orientation: 'any',
+      start_url: '/',
+      scope: '/',
+      theme_color: '#f5eddc',
+      background_color: '#f5eddc',
+      icons: [
+        { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/icons/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+    },
+    workbox: {
+      navigateFallback: '/',
+      globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,woff2}'],
+      cleanupOutdatedCaches: true,
+    },
+    devOptions: { enabled: false },
+  },
+})
