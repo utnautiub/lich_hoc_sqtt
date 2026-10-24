@@ -2004,31 +2004,107 @@ export function rangePreset(kind: RangePreset, today: string): { from: string; t
 // ───────────────────────── Mật độ buổi học theo ngày (biểu đồ nhiệt) ─────────────────────────
 
 export interface DayLoad {
-  /** Số ô (buổi) có mã môn trong ngày. */
+  /** Số mục lịch môn học (một mục có thể gồm nhiều tiết, ví dụ tiết 1–2). */
   sessions: number
+  /** Tổng số tiết thực tế trong ngày; đây là đại lượng dùng để tô mật độ. */
+  periods: number
+  /** Số môn duy nhất trong ngày theo mã môn và lớp. */
+  subjects: number
   /** Ngày có sự kiện (nghỉ lễ, khai giảng…) nhưng không có buổi học. */
   eventOnly: boolean
 }
 
-/** Số buổi theo từng ngày để vẽ biểu đồ nhiệt của học kỳ. Ngày không có gì không xuất hiện trong kết quả. */
+export interface HeatmapSubjectDetail {
+  key: string
+  name: string
+  code?: string
+  classes: string[]
+  periods: number
+  entries: ViewSession[]
+}
+
+export interface HeatmapDayDetails {
+  date: string
+  subjects: number
+  periods: number
+  subjectsList: HeatmapSubjectDetail[]
+  events: ViewSession[]
+  entries: ViewSession[]
+}
+
+function heatmapSubjectKey(v: ViewSession): string {
+  // Cùng một môn có thể xuất hiện ở nhiều khung tiết trong ngày: chỉ đếm môn một lần,
+  // nhưng phân biệt cùng mã môn được học ở các lớp khác nhau.
+  const subject = v.code ? `code:${v.code}` : `name:${fold(v.subjectName ?? v.text ?? '')}`
+  return `${subject}|class:${[...v.classes].sort(collator.compare).join(',')}`
+}
+
+function heatmapPeriodStart(period: string): number {
+  const m = /^(\d+)/.exec(period)
+  return m ? Number(m[1]) : 99
+}
+
+/** Tổng hợp lịch một ngày: số môn duy nhất, số tiết thực tế và chi tiết từng môn/sự kiện. */
+export function heatmapDayDetails(view: ViewSession[], date: string): HeatmapDayDetails {
+  const entries = view.filter((v) => v.date === date).sort((a, b) => heatmapPeriodStart(a.period) - heatmapPeriodStart(b.period))
+  const groups = new Map<string, HeatmapSubjectDetail>()
+  const events: ViewSession[] = []
+  let periods = 0
+
+  for (const v of entries) {
+    if (v.kind !== 'subject') {
+      events.push(v)
+      continue
+    }
+    const key = heatmapSubjectKey(v)
+    let group = groups.get(key)
+    if (!group) {
+      group = {
+        key,
+        name: v.subjectName ?? (v.code ? `Mã ${v.code}` : 'Môn chưa rõ tên'),
+        code: v.code,
+        classes: [],
+        periods: 0,
+        entries: [],
+      }
+      groups.set(key, group)
+    }
+    const length = periodLength(v.period)
+    group.periods += length
+    periods += length
+    group.entries.push(v)
+    for (const cls of v.classes) if (!group.classes.includes(cls)) group.classes.push(cls)
+  }
+
+  const subjectsList = [...groups.values()].sort((a, b) => heatmapPeriodStart(a.entries[0]?.period ?? '') - heatmapPeriodStart(b.entries[0]?.period ?? ''))
+  return { date, subjects: subjectsList.length, periods, subjectsList, events, entries }
+}
+
+/** Tổng hợp tải lịch theo ngày. `sessions` giữ số mục lịch để tương thích; `periods` là số tiết thực. */
 export function dayLoads(view: ViewSession[]): Map<string, DayLoad> {
   const m = new Map<string, DayLoad>()
+  const subjectKeys = new Map<string, Set<string>>()
   for (const v of view) {
     let e = m.get(v.date)
-    if (!e) m.set(v.date, (e = { sessions: 0, eventOnly: true }))
+    if (!e) m.set(v.date, (e = { sessions: 0, periods: 0, subjects: 0, eventOnly: true }))
     if (v.kind === 'subject') {
       e.sessions++
+      e.periods += periodLength(v.period)
       e.eventOnly = false
+      let keys = subjectKeys.get(v.date)
+      if (!keys) subjectKeys.set(v.date, (keys = new Set()))
+      keys.add(heatmapSubjectKey(v))
+      e.subjects = keys.size
     }
   }
   return m
 }
 
-/** Mức đậm nhạt 0–4 của một ô biểu đồ nhiệt (0 = không có buổi). */
-export function heatLevel(sessions: number): 0 | 1 | 2 | 3 | 4 {
-  if (sessions <= 0) return 0
-  if (sessions <= 1) return 1
-  if (sessions <= 2) return 2
-  if (sessions <= 3) return 3
+/** Mức đậm nhạt 0–4 của một ô biểu đồ nhiệt (0 = không có tiết; tính theo tổng số tiết). */
+export function heatLevel(periods: number): 0 | 1 | 2 | 3 | 4 {
+  if (periods <= 0) return 0
+  if (periods <= 1) return 1
+  if (periods <= 2) return 2
+  if (periods <= 3) return 3
   return 4
 }

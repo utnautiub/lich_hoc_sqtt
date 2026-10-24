@@ -8,7 +8,9 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   telemetry: false,
 
-  modules: ['shadcn-nuxt', '@vite-pwa/nuxt'],
+  // Các component UI của dự án là Vue component tự viết, được Nuxt auto-import từ app/components.
+  // Không nạp shadcn-nuxt vì dự án không dùng module này; tránh lỗi quét nhầm README.md/index.
+  modules: ['@vite-pwa/nuxt'],
 
   css: [
     // Geist (chữ chính) + Geist Mono (nhãn, số liệu): đóng gói cùng ứng dụng, không tải từ CDN nên dùng được offline
@@ -19,11 +21,6 @@ export default defineNuxtConfig({
   ],
   vite: { plugins: [tailwindcss()] },
 
-  shadcn: {
-    prefix: '',
-    // Thư mục component do shadcn-vue sinh ra; được giữ trong repo để không cảnh báo khi nuxt prepare chạy.
-    componentDir: '@/components/ui',
-  },
 
   app: {
     head: {
@@ -56,7 +53,17 @@ export default defineNuxtConfig({
   },
 
   pwa: {
+    // Explicit registration + precache keep every runtime dependency local after first load.
     registerType: 'autoUpdate',
+    injectRegister: 'auto',
+    includeAssets: [
+      'favicon.ico',
+      'favicon-32.png',
+      'icons/icon-192.png',
+      'icons/icon-512.png',
+      'icons/icon-512-maskable.png',
+      'icons/apple-touch-icon.png',
+    ],
     manifest: {
       name: 'Lịch huấn luyện',
       short_name: 'Lịch học',
@@ -75,10 +82,16 @@ export default defineNuxtConfig({
       ],
     },
     workbox: {
+      // The generated SPA entry and all chunks/styles/fonts/icons must be precached.
       navigateFallback: '/',
-      globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,woff2}'],
+      globPatterns: ['**/*.{js,mjs,css,html,png,svg,ico,webmanifest,json,txt,woff,woff2,ttf,webp,jpg,jpeg,avif,wasm}'],
+      maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       cleanupOutdatedCaches: true,
+      clientsClaim: true,
+      skipWaiting: true,
     },
+    // Keep the dev server free of a self-destroying SW; test offline against the production
+    // static build with `npm run generate` + `npm run preview:offline`.
     devOptions: { enabled: false },
   },
 })

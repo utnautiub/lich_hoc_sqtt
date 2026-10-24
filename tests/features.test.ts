@@ -14,6 +14,8 @@ import {
   diffDays,
   formatDayText,
   heatLevel,
+  heatmapDayDetails,
+  periodLength,
   minutesOf,
   nextUp,
   rangePreset,
@@ -164,6 +166,26 @@ test('các tiện ích cũng chạy được trên lịch nhiều tiểu đoàn'
   }
 })
 
+test('heatmap đếm số môn duy nhất và tổng tiết thật, không đếm từng khung thành một môn', () => {
+  const date = '2026-10-28'
+  const sample = [
+    { date, period: '1-2', classes: ['Lớp A'], kind: 'subject' as const, code: '1234', subjectName: 'Địa hình quân sự' },
+    { date, period: '3-4', classes: ['Lớp A'], kind: 'subject' as const, code: '5678', subjectName: 'Logic học' },
+    { date: '2026-10-29', period: '1-2', classes: ['Lớp A'], kind: 'subject' as const, code: '1234', subjectName: 'Địa hình quân sự' },
+    { date: '2026-10-29', period: '3-4', classes: ['Lớp A'], kind: 'subject' as const, code: '1234', subjectName: 'Địa hình quân sự' },
+  ]
+  const mixed = heatmapDayDetails(sample, date)
+  assert.equal(mixed.subjects, 2)
+  assert.equal(mixed.periods, 4)
+  assert.deepEqual(mixed.subjectsList.map((subject) => subject.periods), [2, 2])
+  const oneSubject = heatmapDayDetails(sample, '2026-10-29')
+  assert.equal(oneSubject.subjects, 1)
+  assert.equal(oneSubject.periods, 4)
+  assert.equal(oneSubject.subjectsList[0]?.periods, 4)
+  assert.equal(dayLoads(sample).get(date)?.periods, 4)
+  assert.equal(dayLoads(sample).get(date)?.subjects, 2)
+})
+
 test('mật độ buổi học theo ngày khớp đáp án độc lập; ngày lễ chỉ có sự kiện được đánh dấu', () => {
   const loads = dayLoads(view)
   const exp = new Map<string, number>()
@@ -173,8 +195,22 @@ test('mật độ buổi học theo ngày khớp đáp án độc lập; ngày l
   }
   for (const [date, n] of exp) assert.equal(loads.get(date)?.sessions, n, date)
   assert.equal([...loads.values()].reduce((n, x) => n + x.sessions, 0), [...exp.values()].reduce((a, b) => a + b, 0))
+  for (const [date, load] of loads) {
+    const day = view.filter((item) => item.date === date && item.kind === 'subject')
+    assert.equal(load.periods, day.reduce((sum, item) => sum + periodLength(item.period), 0), `số tiết ngày ${date}`)
+    assert.equal(load.subjects, heatmapDayDetails(view, date).subjects, `số môn ngày ${date}`)
+  }
+  const exampleDate = view.find((item) => item.kind === 'subject')!.date
+  const detail = heatmapDayDetails(view, exampleDate)
+  assert.equal(detail.periods, view.filter((item) => item.date === exampleDate && item.kind === 'subject').reduce((sum, item) => sum + periodLength(item.period), 0))
+  assert.equal(detail.subjects, detail.subjectsList.length)
+  for (const subject of detail.subjectsList) {
+    assert.equal(subject.periods, subject.entries.reduce((sum, item) => sum + periodLength(item.period), 0))
+  }
   const holiday = loads.get('2026-09-02')!
   assert.equal(holiday.sessions, 0)
+  assert.equal(holiday.periods, 0)
+  assert.equal(holiday.subjects, 0)
   assert.equal(holiday.eventOnly, true)
   assert.equal(loads.get('2026-09-05'), undefined) // thứ Bảy trống hoàn toàn
   assert.deepEqual([0, 1, 2, 3, 4, 5, 9].map(heatLevel), [0, 1, 2, 3, 4, 4, 4])

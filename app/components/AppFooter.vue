@@ -20,7 +20,7 @@ defineProps<{ data: ScheduleData; remember: boolean }>()
       <dt class="text-muted-foreground">Mạng</dt>
       <dd>Không gửi dữ liệu đi đâu</dd>
       <dt class="text-muted-foreground">Phiên bản</dt>
-      <dd>0.5.4</dd>
+      <dd>0.5.6</dd>
       <dt class="text-muted-foreground">Chữ</dt>
       <dd>Geist</dd>
     </dl>

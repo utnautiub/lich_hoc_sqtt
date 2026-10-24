@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CalendarPlus, Download, FileUp, Trash2, TriangleAlert, UserRound } from '@lucide/vue'
+import { CalendarPlus, Download, FileUp, ShieldCheck, Trash2, TriangleAlert, UserRound, Wifi, WifiOff } from '@lucide/vue'
 import { DEFAULT_PERIOD_TIMES, fold, formatVN, toIcs, type ScheduleData, type ScheduleSet, type ViewSession } from '~/utils/schedule-core'
 import type { Profile } from '~/composables/useSchedule'
 import type { FontScale, ThemePref } from '~/composables/useTheme'
@@ -144,14 +144,29 @@ function setTime(p: string, v: string) {
       </div>
     </AccordionCard>
 
-    <AccordionCard title="Cài ứng dụng & dùng offline" hint="Thêm vào màn hình chính để mở nhanh">
-      <p v-if="install.standalone.value" class="text-sm">Đang chạy dưới dạng ứng dụng đã cài. Lịch đã lưu vẫn xem được khi không có mạng.</p>
+    <AccordionCard title="Cài ứng dụng & dùng offline" hint="Thêm vào màn hình chính và kiểm tra trạng thái ngoại tuyến">
+      <p v-if="install.standalone.value" class="text-sm">Đang chạy dưới dạng ứng dụng đã cài.</p>
       <template v-else>
         <Button v-if="install.canInstall.value" @click="install.install()"><Download class="mr-1.5 size-4" />Cài ứng dụng lên màn hình chính</Button>
         <p v-else-if="install.ios.value" class="text-sm">iPhone/iPad: mở bằng <b>Safari</b> → nút <b>Chia sẻ</b> → <b>Thêm vào MH chính</b>.</p>
         <p v-else class="text-sm">Android/Chrome: menu <b>⋮</b> → <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>). Windows: biểu tượng cài đặt ở thanh địa chỉ Chrome/Edge.</p>
-        <p class="text-xs text-muted-foreground">Cần mở web khi còn mạng ít nhất một lần để tải ứng dụng. Sau đó, bật "Ghi nhớ" khi tải file thì lịch xem được hoàn toàn offline.</p>
       </template>
+      <div class="mt-3 space-y-2 rounded-lg border p-3">
+        <div class="flex items-center gap-2 text-sm">
+          <Wifi v-if="install.online.value" class="size-4 shrink-0 text-muted-foreground" />
+          <WifiOff v-else class="size-4 shrink-0 text-muted-foreground" />
+          <span>Mạng: <b>{{ install.online.value ? 'Đang có mạng' : 'Đang ngoại tuyến' }}</b></span>
+        </div>
+        <div class="flex items-start gap-2 text-sm">
+          <ShieldCheck v-if="install.offlineReady.value" class="mt-0.5 size-4 shrink-0 text-foreground" />
+          <TriangleAlert v-else class="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+          <p class="min-w-0">
+            <b>{{ install.offlineReady.value ? 'Ứng dụng đã sẵn sàng offline' : 'Chưa xác nhận bộ nhớ offline' }}</b>
+            <span class="mt-0.5 block text-xs text-muted-foreground">{{ install.offlineReady.value ? 'Service Worker đã kích hoạt. Bạn có thể tắt mạng, mở lại ứng dụng và chọn file Excel từ thiết bị.' : 'Mở bản production/preview khi có mạng và chờ Service Worker kích hoạt. npm run dev không dùng để thử offline.' }}</span>
+          </p>
+        </div>
+      </div>
+      <p class="mt-2 text-xs text-muted-foreground">File Excel được đọc ngay trên thiết bị, không tải lên máy chủ. Bật “Ghi nhớ” khi nạp file để lịch đã phân tích còn dùng được sau khi đóng ứng dụng. Lần đầu cài đặt cần mạng; sau khi đã cache thành công mới dùng hoàn toàn ngoại tuyến.</p>
     </AccordionCard>
 
     <AccordionCard title="Tra cứu mã môn" hint="Tổng hợp từ mọi danh mục, phát hiện mã trùng / thiếu" @toggle="(o) => (masterOpen = o)">

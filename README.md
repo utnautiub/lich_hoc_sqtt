@@ -1,4 +1,4 @@
-# Lịch huấn luyện — Nuxt + shadcn-vue
+# Lịch huấn luyện — Nuxt + Tailwind CSS
 
 Web đọc file Excel **"TSQ – Lịch HK1 2026-2027 – ĐB7"** và cho phép:
 
@@ -30,7 +30,7 @@ Web đọc file Excel **"TSQ – Lịch HK1 2026-2027 – ĐB7"** và cho phép:
 
 ## 2. Cài đặt và chạy
 
-Yêu cầu Node.js 20+ (khuyến nghị 22). Các component giao diện cốt lõi đã nằm trực tiếp trong `app/components/` (Button, Input, Label, Table, Alert), không cần chạy lệnh `shadcn-vue add` để tạo lại những component này.
+Yêu cầu Node.js 20+ (khuyến nghị 22). Các component giao diện cốt lõi là Vue component tự viết trong `app/components/` (Button, Input, Label, Table, Alert). Ứng dụng không nạp module `shadcn-nuxt`; cấu hình `components.json` chỉ được giữ làm tham chiếu nếu sau này muốn sinh thêm component bằng CLI.
 
 ```bash
 npm install                 # tự chạy `nuxt prepare` (tạo thư mục .nuxt)
@@ -41,9 +41,9 @@ Ghi chú:
 
 - `app/assets/css/tailwind.css` định nghĩa các biến màu; `app/assets/css/theme.css` định nghĩa màu sáng/kem/tối và quy tắc giao diện chung. Giữ cả hai file khi chỉnh giao diện.
 - Thư viện đọc Excel là SheetJS **0.20.3** cài từ `cdn.sheetjs.com` (bản `xlsx` trên npm là 0.18.5, có lỗ hổng đã biết). Chỉ cần mạng lúc `npm install`; khi chạy, thư viện đã được đóng gói cùng ứng dụng, **không tải gì từ CDN**. Muốn cố định hẳn: tải file `.tgz`, bỏ vào `vendor/` và đổi dependency thành `file:vendor/xlsx-0.20.3.tgz`.
-- Nếu cần thay thế component giao diện bằng phiên bản shadcn-vue sinh tự động, lưu ý alias và `shadcn.componentDir` trong `nuxt.config.ts`; không tạo thêm component trùng tên ở một thư mục khác.
+- Nếu sau này muốn dùng shadcn-vue CLI để sinh component, kiểm tra alias trong `components.json` và tránh tạo component trùng tên với các component đang có trong `app/components/`.
 
-## 3. Cách dùng và giao diện (bản 0.5.4 — phong cách chanhdai.com, ưu tiên điện thoại)
+## 3. Cách dùng và giao diện (bản 0.5.4 — ưu tiên điện thoại)
 
 1. Mở web → chọn/kéo file `.xlsx`. Ứng dụng liệt kê các lịch tìm thấy và tự ghép danh mục (chỉnh được).
 2. Chọn **Học viên** (đơn vị/sheet lịch → lớp), **Giảng viên** (gộp mọi sheet) hoặc **Cán bộ tiểu đoàn** (tổng hợp và ghi nhận kiểm tra cho các lớp).
@@ -69,7 +69,7 @@ Chạm vào **bất kỳ buổi học nào** để mở bảng chi tiết (ngày
 
 ### Phong cách giao diện
 
-Lấy cảm hứng từ chanhdai.com (tối giản, "pixel-perfect"), viết lại bằng Tailwind v4 + shadcn-vue:
+Lấy cảm hứng từ chanhdai.com (tối giản, "pixel-perfect"), viết lại bằng Tailwind CSS v4 với các component Vue tự viết:
 
 - **Đơn sắc, đường kẻ mảnh**: không còn khối màu/gradient; màu chỉ xuất hiện ở các chấm nhỏ (môn học, loại tiết).
 - **Khung trang** có hai đường kẻ dọc ở mép; đường kẻ ngang kéo dài hết chiều rộng màn hình; các khối ngăn cách bằng **dải sọc chéo** (`.hatch`). Ngày nghỉ lễ cũng được tô bằng họa tiết sọc chéo.
@@ -101,7 +101,7 @@ Web/PWA không hẹn giờ thông báo đáng tin cậy khi đã đóng ứng d�
 npm test     # node --experimental-strip-types --test tests/schedule-core.test.ts tests/multi.test.ts tests/features.test.ts
 ```
 
-43 test chạy trên **hai file thật** (đã xuất sang `tests/fixtures/`):
+50 test chạy trên **hai file thật** (đã xuất sang `tests/fixtures/`):
 
 - **File một tiểu đoàn (ĐB7)**: 196 ngày liên tục, 2640/2640 ô khớp đáp án tính độc lập, GV1/GV2, môn chung khối, nhắc ngày mai, bộ lọc, CSV, lịch tháng, tiến độ, `.ics`.
 - **Tiện ích** (`features.test.ts`): buổi tiếp theo (trước giờ / đang học / sau giờ / qua ngày / hôm nay nghỉ lễ / hết lịch, có và không có giờ), kỳ thi sắp tới khớp đáp án độc lập, sự kiện lớn (gộp nghỉ Tết 14 ngày, loại chào cờ/khám sức khỏe), văn bản chia sẻ, buổi thứ n/N, khoảng ngày nhanh, mật độ buổi học theo ngày (biểu đồ nhiệt).
@@ -113,12 +113,14 @@ Dùng cho học kỳ mới: `python3 scripts/dump_multi.py "file-moi.xlsx"` (ho�
 
 ## 5. PWA / offline và triển khai
 
-- `nuxt.config.ts` đã cấu hình manifest (tên, icon 192/512/maskable, `display: standalone`), Service Worker precache toàn bộ tài nguyên (Workbox), tự dọn cache cũ và tự cập nhật phiên bản (`autoUpdate`).
+- Service Worker của bản production precache trang SPA, toàn bộ JavaScript/CSS, font, manifest và icon. Tăng ngưỡng tài nguyên tối đa được precache lên 5 MB để tránh bỏ sót bundle lớn; cache cũ tự được dọn và bản mới tự cập nhật.
+- `readWorkbook()` đọc file người dùng chọn trực tiếp bằng `File.arrayBuffer()` và phân tích trên trình duyệt. Không có API upload; việc chọn file Excel vẫn hoạt động khi không có mạng, miễn là chính ứng dụng đã được tải/cache trước đó.
 - Build tĩnh: `npm run generate` → thư mục `.output/public`.
-- **Cloudflare Pages**: Build command `npm run generate`, Output directory `.output/public`, Node 20+. Gắn tên miền ở tab *Custom domains*. Cần HTTPS (Pages có sẵn) để Service Worker hoạt động.
-- Cài đặt: Chrome/Edge (Windows) và Chrome (Android) → biểu tượng "Cài đặt"; Safari (iPhone/iPad) → Chia sẻ → *Thêm vào MH chính*.
-- **Kiểm tra offline đúng cách** (theo yêu cầu của bạn): mở web khi còn mạng → cài PWA → tắt Wi-Fi + dữ liệu di động → đóng hẳn ứng dụng → mở lại từ biểu tượng → chọn file/xem lịch. Với "Ghi nhớ trên thiết bị" đã bật, lịch hiện ngay không cần chọn file. Lần đầu tiên bắt buộc phải có mạng để tải ứng dụng.
-- Lỗi Service Worker: DevTools → Application → Service Workers → *Unregister* + *Clear site data*; trên điện thoại: xóa dữ liệu trang web trong cài đặt trình duyệt.
+- **Kiểm thử offline trên máy tính:** khi dependencies đã cài, chạy `npm run generate`, rồi `npm run preview:offline` và mở `http://localhost:4173` khi đang có mạng. Chờ Service Worker hoạt động; trong DevTools → Application → Service Workers, trạng thái phải là activated/running. Sau đó chọn Network → Offline (hoặc tắt Wi-Fi), tải lại trang và thử nạp file Excel từ ổ đĩa. Trình preview tĩnh chạy trên `localhost` để trình duyệt cho phép Service Worker.
+- **Không dùng `npm run dev` để kiểm tra offline.** Service Worker dev đang tắt có chủ ý để tránh cache HMR gây sai kết quả. Bản build production/preview mới là cách kiểm tra đúng.
+- **Cloudflare Pages:** Build command `npm run generate`, Output directory `.output/public`, Node 20+. Cần HTTPS (Pages có sẵn) để Service Worker hoạt động.
+- **Lần đầu bắt buộc phải mở ứng dụng khi có mạng** để tải các tài nguyên và cài Service Worker. Sau khi trạng thái offline đã sẵn sàng, người dùng có thể mở lại ứng dụng, chọn file Excel trong thiết bị và xem lịch mà không cần kết nối mạng. Bật “Ghi nhớ lịch” để lưu lịch đã phân tích cho lần mở tiếp theo; file Excel gốc không được lưu.
+- Nếu thử offline sau khi nâng phiên bản: DevTools → Application → Service Workers → *Unregister*, Storage → *Clear site data*, mở lại trang khi có mạng và chờ cache hoàn tất trước khi ngắt mạng.
 
 ## 6. Quyền riêng tư — dữ liệu nào được lưu
 
@@ -128,10 +130,10 @@ Dùng cho học kỳ mới: `python3 scripts/dump_multi.py "file-moi.xlsx"` (ho�
 
 ## 7. Giới hạn đã biết — đọc kỹ
 
-**Chưa được kiểm thử thực tế** (môi trường viết mã không có mạng nên không chạy được `npm install`/Nuxt):
-- Lớp giao diện (`.vue`), cấu hình Nuxt/Tailwind/shadcn-nuxt/PWA **chưa được build hay mở trên trình duyệt**. Số phiên bản trong `package.json` là khoảng hợp lý, chưa chạy thử; nếu `npm install` báo xung đột thì chỉnh theo thông báo hoặc dùng `npx nuxi module add shadcn-nuxt`.
-- PWA offline **chưa kiểm trên Windows, Android hay iPhone thật**.
-- Đã kiểm thử: toàn bộ logic đọc/lọc/nhắc lịch (mục 4).
+**Giới hạn kiểm thử:**
+- Bộ kiểm thử tự động xác nhận cấu hình precache, icon variants và việc đọc file Excel bằng API cục bộ; tuy vậy, Service Worker vẫn cần được xác nhận trên trình duyệt/máy thật bằng quy trình ở mục 5.
+- `npm run dev` cố ý không bật Service Worker. Dùng `npm run generate` + `npm run preview:offline` để kiểm thử offline đúng kiểu production.
+- Đã kiểm thử tự động: logic lịch và học bù (mục 4), cùng cấu hình PWA/offline (mục 5).
 
 **Giới hạn của dữ liệu:**
 - File nhiều tiểu đoàn hiện có **vài chỗ thiếu thật** (ứng dụng báo, không đoán): mã 8362 của ĐH31PKA/PKB/HQ, 6362 của ĐH31TCM, 9263 của ĐH30PKB, 5863 của QK20, 2231 của QL18/QK23 không có trong danh mục nào → các buổi đó hiển thị mã (hoặc tên dự phòng) nhưng không có giảng viên.
@@ -188,7 +190,7 @@ tests/                       43 test (node:test) + fixtures từ hai file thật
 - **Sự kiện sắp tới** bỏ sót đợt nghỉ Tết (chỉ chiếm một hàng tiết mỗi ngày) → nay giữ đợt phủ cả ngày hoặc kéo dài ≥ 5 ngày.
 - Lỗi `window` trong template Vue (nút In), cú pháp `!` của Tailwind v3 → v4, các import không dùng: đã dọn; `check_static.py` giữ cho không tái phát.
 
-### Cài đặt dependencies (phiên bản 0.5.4)
+### Cài đặt dependencies (phiên bản 0.5.5)
 
 - Dùng `@lucide/vue` thay cho package `lucide-vue-next` đã bị deprecated.
 - `app/components/ui/` được đưa vào mã nguồn để `nuxt prepare` không cảnh báo thiếu thư mục.
@@ -211,3 +213,18 @@ Sau khi đổi dependencies, hãy chạy `npm install`, sau đó `npm test` và 
 - Thay icon PWA/Android/iOS bằng biểu tượng lịch tông kem–nâu, số **10** là điểm nhấn chính, đồng bộ phong cách đường viền mảnh và chấm màu của giao diện.
 - Cập nhật các kích thước `192x192`, `512x512`, `512x512 maskable`, `180x180` cho Apple Touch Icon, favicon PNG `32x32` và favicon ICO nhiều kích thước.
 - Đồng bộ `theme-color` và màu nền PWA thành `#f5eddc`; khi trình duyệt cài lại/cập nhật PWA, thanh trình duyệt và màn hình khởi chạy khớp tông icon hơn.
+
+
+## 0.5.5 — icon không viền ngoài và chế độ offline
+
+- Tạo lại icon từ duy nhất hình lịch số **10**; bỏ tile/khung vuông ngoài. Đồng bộ favicon, icon 32/192/512, Apple Touch Icon và maskable icon từ cùng một artwork; bản maskable có nền kem phẳng và đặt hình lịch trong vùng an toàn cho phép hệ điều hành cắt hình. File nguồn PNG nền trong suốt nằm ở `lich-hoc-icon-10-transparent.png`.
+- Bổ sung precache rõ ràng cho các loại tài nguyên và ngưỡng 5 MB, đồng thời thêm máy chủ preview tĩnh không cần cài thêm package để kiểm tra offline ở `localhost:4173`.
+- Luồng Excel dùng File API ngay trên thiết bị; chọn file không cần kết nối mạng sau khi ứng dụng đã được cache.
+
+
+## v0.5.6 — Mật độ môn/tiết
+
+- Di chuột hoặc focus vào từng ô mật độ để xem lịch trong ngày; chạm ô vẫn chuyển đến ngày đó.
+- Đổi số liệu mật độ từ số mục lịch sang tổng tiết thực tế (ví dụ tiết 1–2 tính là 2 tiết).
+- Bổ sung thống kê môn duy nhất và chi tiết từng môn, số tiết, khung tiết, loại tiết, lớp và giảng viên trong bảng xem nhanh.
+- Ngày chỉ có sự kiện được hiển thị riêng, không bị tính nhầm thành tiết học.

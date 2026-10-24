@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { TriangleAlert, Upload, ShieldCheck } from '@lucide/vue'
+import { TriangleAlert, Upload, ShieldCheck, Wifi, WifiOff } from '@lucide/vue'
 import { readWorkbook } from '~/utils/excel-reader'
 import { buildScheduleSet, detectSchedules, type DetectedSchedule, type ScheduleSet, type SheetInput } from '~/utils/schedule-core'
 
 const emit = defineEmits<{ (e: 'loaded', set: ScheduleSet, remember: boolean): void }>()
+const install = useInstall()
 
 interface Row extends DetectedSchedule {
   use: boolean
@@ -102,6 +103,18 @@ function onDrop(ev: DragEvent) {
       <div class="hatch screen-line-b h-4" aria-hidden="true" />
 
       <section class="screen-line-b space-y-4 px-4 py-5">
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-lg border px-3 py-2.5 text-xs">
+          <span class="flex items-center gap-1.5">
+            <Wifi v-if="install.online.value" class="size-3.5 text-muted-foreground" />
+            <WifiOff v-else class="size-3.5 text-muted-foreground" />
+            {{ install.online.value ? 'Đang có mạng' : 'Đang ngoại tuyến' }}
+          </span>
+          <span class="flex items-center gap-1.5">
+            <ShieldCheck v-if="install.offlineReady.value" class="size-3.5" />
+            <TriangleAlert v-else class="size-3.5 text-muted-foreground" />
+            {{ install.offlineReady.value ? 'Ứng dụng đã cache để dùng offline' : 'Chưa xác nhận cache offline' }}
+          </span>
+        </div>
         <div
           class="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed p-9 text-center transition-colors"
           :class="dragging ? 'border-foreground bg-muted' : 'hover:bg-muted/50'"
@@ -168,7 +181,7 @@ function onDrop(ev: DragEvent) {
       </template>
 
       <p class="mono flex items-start justify-center gap-1.5 px-4 pt-6 text-center text-xs text-muted-foreground">
-        <ShieldCheck class="mt-0.5 size-3.5 shrink-0" />File được đọc ngay trên thiết bị, không tải lên máy chủ nào.
+        <ShieldCheck class="mt-0.5 size-3.5 shrink-0" />File được đọc ngay trên thiết bị, không tải lên máy chủ nào. Chọn file Excel vẫn hoạt động offline khi ứng dụng đã cache thành công.
       </p>
     </div>
   </div>
