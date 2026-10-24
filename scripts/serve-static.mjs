@@ -4,11 +4,24 @@ import { createServer } from 'node:http'
 import { access, readFile, stat } from 'node:fs/promises'
 import { resolve, extname, sep } from 'node:path'
 
-const root = resolve(process.argv[2] ?? '.output/public')
-try {
-  await access(resolve(root, 'index.html'))
-} catch {
-  console.error(`Không tìm thấy ${resolve(root, 'index.html')}. Hãy chạy npm run generate trước.`)
+const requestedRoot = process.argv[2]
+const candidates = requestedRoot
+  ? [resolve(requestedRoot)]
+  : process.env.VERCEL
+    ? [resolve('.vercel/output/static'), resolve('.output/public'), resolve('dist')]
+    : [resolve('.output/public'), resolve('.vercel/output/static'), resolve('dist')]
+let root = ''
+for (const candidate of candidates) {
+  try {
+    await access(resolve(candidate, 'index.html'))
+    root = candidate
+    break
+  } catch { /* Try the next known static output directory. */ }
+}
+if (!root) {
+  console.error('Không tìm thấy index.html. Đã kiểm tra các thư mục đầu ra:')
+  for (const candidate of candidates) console.error(`  - ${resolve(candidate)}`)
+  console.error('Hãy chạy npm run generate trước.')
   process.exit(1)
 }
 

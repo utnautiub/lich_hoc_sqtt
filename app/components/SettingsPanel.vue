@@ -2,7 +2,7 @@
 import { CalendarPlus, CircleHelp, Download, FileUp, ShieldCheck, Trash2, TriangleAlert, UserRound, Wifi, WifiOff } from '@lucide/vue'
 import { DEFAULT_PERIOD_TIMES, fold, formatVN, toIcs, type ScheduleData, type ScheduleSet, type ViewSession } from '~/utils/schedule-core'
 import type { Profile } from '~/composables/useSchedule'
-import type { FontScale, ThemePref } from '~/composables/useTheme'
+import type { FontScale, ThemePref } from '~/utils/theme'
 import { downloadText } from '~/utils/ui'
 
 const props = defineProps<{ set: ScheduleSet; data: ScheduleData; view: ViewSession[]; profile: Profile; who: string; realToday: string; asOf: string }>()

@@ -1,6 +1,4 @@
-import { nextTheme } from '~/utils/theme'
-export type ThemePref = 'light' | 'warm' | 'dark' | 'system'
-export type FontScale = 'sm' | 'md' | 'lg'
+import { nextTheme, type FontScale, type ThemePref } from '~/utils/theme'
 
 const KEY = 'lichhoc:theme'
 const KEY_SCALE = 'lichhoc:scale'

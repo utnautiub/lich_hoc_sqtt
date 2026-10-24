@@ -3,13 +3,42 @@
 import { access, readFile, stat } from 'node:fs/promises'
 import { resolve, join, extname } from 'node:path'
 
-const root = resolve(process.argv[2] ?? '.output/public')
+/**
+ * Nuxt normally writes `nuxt generate` to .output/public, but Vercel's build
+ * environment can select Nitro's Vercel preset and emit the same static files
+ * to .vercel/output/static. Prefer the Vercel Output API directory on Vercel,
+ * and keep .output/public as the default for local builds. An explicit CLI
+ * argument always wins.
+ */
+const requestedRoot = process.argv[2]
+const candidates = requestedRoot
+  ? [resolve(requestedRoot)]
+  : process.env.VERCEL
+    ? [resolve('.vercel/output/static'), resolve('.output/public'), resolve('dist')]
+    : [resolve('.output/public'), resolve('.vercel/output/static'), resolve('dist')]
+
+let root = ''
+for (const candidate of candidates) {
+  try {
+    await access(join(candidate, 'index.html'))
+    root = candidate
+    break
+  } catch { /* Try the next known Nuxt/Vercel static output directory. */ }
+}
+
+if (!root) {
+  console.error('[offline-check] Không tìm thấy index.html trong thư mục đầu ra nào:')
+  for (const candidate of candidates) console.error(`  - ${candidate}`)
+  console.error('[offline-check] Hãy kiểm tra đầu ra của nuxt generate trước khi triển khai.')
+  process.exit(1)
+}
+
 const required = ['index.html', 'sw.js', 'manifest.webmanifest']
 for (const relative of required) {
   try {
     await access(join(root, relative))
   } catch {
-    console.error(`[offline-check] Thiếu ${join(root, relative)}. Bản generate chưa sẵn sàng để dùng ngoại tuyến.`)
+    console.error(`[offline-check] Thiếu ${join(root, relative)}. Đã tìm thấy trang chính nhưng thiếu tài nguyên PWA bắt buộc.`)
     process.exit(1)
   }
 }

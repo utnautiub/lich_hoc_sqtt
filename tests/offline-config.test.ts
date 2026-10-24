@@ -15,6 +15,8 @@ test('PWA config precaches the SPA, code, styles, fonts and icons for offline us
   const buildCheck = await read('../scripts/check-offline-build.mjs')
   assert.match(buildCheck, /index\.html.*precache|precache.*index\.html/i)
   assert.match(buildCheck, /manifest\.webmanifest/)
+  assert.match(buildCheck, /\.vercel\/output\/static/)
+  assert.match(buildCheck, /process\.env\.VERCEL/)
 })
 
 test('Excel files are read locally, with no network upload request', async () => {
@@ -26,7 +28,7 @@ test('Excel files are read locally, with no network upload request', async () =>
 
 test('offline preview server and all icon variants are present', async () => {
   const pkg = JSON.parse(await read('../package.json')) as { scripts?: Record<string, string> }
-  assert.equal(pkg.scripts?.['preview:offline'], 'node scripts/serve-static.mjs .output/public')
+  assert.equal(pkg.scripts?.['preview:offline'], 'node scripts/serve-static.mjs')
   await access(new URL('../scripts/serve-static.mjs', import.meta.url))
   await access(new URL('../scripts/check-offline-build.mjs', import.meta.url))
   for (const path of [

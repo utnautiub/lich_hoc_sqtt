@@ -129,10 +129,10 @@ Dùng cho học kỳ mới: `python3 scripts/dump_multi.py "file-moi.xlsx"` (ho�
 
 - Service Worker của bản production precache trang SPA (`/index.html`), JavaScript/CSS, font, manifest và icon. Fallback điều hướng trỏ thẳng đến `/index.html` trong precache (không trỏ `/`, tránh lệch cache key khiến trình duyệt báo “You're offline” khi mở lại). Tài nguyên đơn lẻ tối đa 20 MB; cache cũ tự được dọn và bản mới tự cập nhật.
 - `readWorkbook()` đọc file người dùng chọn trực tiếp bằng `File.arrayBuffer()` và phân tích trên trình duyệt. Không có API upload; việc chọn file Excel vẫn hoạt động khi không có mạng, miễn là chính ứng dụng đã được tải/cache trước đó.
-- Build tĩnh: `npm run generate` → thư mục `.output/public`. Lệnh này tự chạy `scripts/check-offline-build.mjs`, kiểm tra `index.html`, `sw.js`, manifest và tài nguyên cục bộ trước khi báo thành công.
+- Build tĩnh: `npm run generate`. Lệnh này tự chạy `scripts/check-offline-build.mjs`, kiểm tra `index.html`, `sw.js`, manifest và tài nguyên cục bộ trước khi báo thành công. Ở máy local, Nuxt thường xuất ra `.output/public`; trên Vercel, Nitro có thể xuất trực tiếp vào `.vercel/output/static`. Bộ kiểm tra tự nhận diện đúng thư mục theo môi trường nên không báo lỗi giả vì khác đường dẫn.
 - **Kiểm thử offline trên máy tính:** khi dependencies đã cài, chạy `npm run generate`, rồi `npm run preview:offline` và mở `http://localhost:4173` khi đang có mạng. Chờ Service Worker hoạt động; trong DevTools → Application → Service Workers, trạng thái phải là activated/running. Sau đó chọn Network → Offline (hoặc tắt Wi-Fi), tải lại trang và thử nạp file Excel từ ổ đĩa. Trình preview tĩnh chạy trên `localhost` để trình duyệt cho phép Service Worker.
 - **Không dùng `npm run dev` để kiểm tra offline.** Service Worker dev đang tắt có chủ ý để tránh cache HMR gây sai kết quả. Bản build production/preview mới là cách kiểm tra đúng.
-- **Cloudflare Pages:** Build command `npm run generate`, Output directory `.output/public`, Node 20+. Cần HTTPS (Pages có sẵn) để Service Worker hoạt động.
+- **Vercel:** Build command `npm run generate`; không override Output Directory nếu Vercel/Nitro đã tạo `.vercel/output/static` theo Output API. Bộ kiểm tra offline tự dò `.vercel/output/static` khi chạy trong môi trường Vercel. **Cloudflare Pages:** Build command `npm run generate`, Output directory `.output/public`, Node 20+. Cần HTTPS (Pages có sẵn) để Service Worker hoạt động.
 - **Lần đầu bắt buộc phải mở ứng dụng khi có mạng qua HTTPS hoặc localhost** để tải các tài nguyên và cài Service Worker. Chờ mục Cài đặt báo Service Worker đang kiểm soát trang; nếu đang cập nhật từ phiên bản cũ, hãy mở ứng dụng khi có mạng một lần để nhận `sw.js` mới rồi tải lại. Sau khi trạng thái offline đã sẵn sàng, người dùng có thể mở lại ứng dụng, chọn file Excel trong thiết bị và xem lịch mà không cần kết nối mạng. Bật “Ghi nhớ lịch” để lưu lịch đã phân tích cho lần mở tiếp theo; file Excel gốc không được lưu.
 - Nếu thử offline sau khi nâng phiên bản: DevTools → Application → Service Workers → *Unregister*, Storage → *Clear site data*, mở lại trang khi có mạng và chờ cache hoàn tất trước khi ngắt mạng.
 
@@ -229,6 +229,11 @@ Sau khi đổi dependencies, hãy chạy `npm install`, sau đó `npm test` và 
 - Đồng bộ `theme-color` và màu nền PWA thành `#f5eddc`; khi trình duyệt cài lại/cập nhật PWA, thanh trình duyệt và màn hình khởi chạy khớp tông icon hơn.
 
 
+## 0.5.12 — tương thích đường dẫn build Vercel
+
+- Bộ kiểm tra offline tự nhận diện `.vercel/output/static` trong môi trường Vercel và `.output/public` khi chạy local; không còn lỗi giả `Thiếu /vercel/path0/.output/public/index.html`.
+- Máy chủ `preview:offline` tự nhận diện đầu ra local/Vercel nếu cần.
+
 ## 0.5.5 — icon không viền ngoài và chế độ offline
 
 - Tạo lại icon từ duy nhất hình lịch số **10**; bỏ tile/khung vuông ngoài. Đồng bộ favicon, icon 32/192/512, Apple Touch Icon và maskable icon từ cùng một artwork; bản maskable có nền kem phẳng và đặt hình lịch trong vùng an toàn cho phép hệ điều hành cắt hình. File nguồn PNG nền trong suốt nằm ở `lich-hoc-icon-10-transparent.png`.
@@ -259,3 +264,11 @@ Sau khi đổi dependencies, hãy chạy `npm install`, sau đó `npm test` và 
 - Thêm tour tương tác với vùng được khoanh/focus, nền làm tối, chú thích lớn và tiến trình từng bước cho cả ba vai trò.
 - Tour tự chạy một lần riêng cho mỗi vai trò; hoàn tất/bỏ qua được lưu cục bộ để không làm phiền ở lần mở sau. Có thể khởi chạy lại từ nút **Hướng dẫn** ở thanh trên hoặc trong Cài đặt.
 - Thêm kiểm thử để bảo đảm mọi điểm được hướng dẫn đều được gắn đúng selector trong giao diện.
+
+
+## 0.5.13 — vệ sinh cảnh báo build Vercel
+
+- Tập trung các type `ThemePref` và `FontScale` tại `app/utils/theme.ts`; composable dùng `import type` thay vì export lại, tránh cảnh báo Nuxt auto-import trùng tên.
+- Giới hạn Node.js trong major 22 (`>=22.12.0 <23`) để bản deploy không tự nhảy sang major mới ngoài dự kiến. Trong Vercel, chọn Node.js 22.x nếu phần cài đặt cho phép.
+- Vercel: giữ Build Command `npm run generate`; để Output Directory Override tắt khi Nuxt/Nitro đã tạo `.vercel/output/static`.
+- Nếu log báo `Unknown env config "cache-dir"`, xóa `NPM_CONFIG_CACHE_DIR` trong Project Settings → Environment Variables hoặc bỏ `cache-dir=...` khỏi `.npmrc`. npm dùng cấu hình `cache`, không phải `cache-dir`. Dự án không cần cấu hình cache riêng để build.
