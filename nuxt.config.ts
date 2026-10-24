@@ -84,6 +84,16 @@ export default defineNuxtConfig({
     workbox: {
       // The generated SPA entry and all chunks/styles/fonts/icons must be precached.
       navigateFallback: '/index.html',
+      // Nuxt's Vercel static preset may emit HTML after Workbox's glob scan. Add
+      // the app shell explicitly so navigation fallback is guaranteed to be
+      // precached. Commit SHA invalidates it on each Vercel deployment; npm's
+      // package version is the deterministic local fallback.
+      additionalManifestEntries: [
+        {
+          url: '/index.html',
+          revision: process.env.VERCEL_GIT_COMMIT_SHA || process.env.npm_package_version || '0.5.14',
+        },
+      ],
       globPatterns: ['**/*.{js,mjs,css,html,png,svg,ico,webmanifest,json,txt,woff,woff2,ttf,webp,jpg,jpeg,avif,wasm}'],
       // Cache các chunk lớn (ví dụ thư viện xử lý Excel) thay vì âm thầm bỏ qua do ngưỡng quá thấp.
       maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,

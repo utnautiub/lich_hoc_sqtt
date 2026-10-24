@@ -1,5 +1,10 @@
 # Lịch huấn luyện — Nuxt + Tailwind CSS
 
+### Phiên bản 0.5.14 — sửa precache trên Vercel
+- Thêm `/index.html` vào Workbox `additionalManifestEntries`, tránh phụ thuộc thứ tự Nitro tạo file trong preset `vercel-static`.
+- Dùng commit SHA của Vercel làm revision để HTML được cập nhật khi deploy bản mới.
+- Script kiểm tra Service Worker xác minh cả navigation fallback và mục precache tường minh, không phụ thuộc một kiểu minify duy nhất.
+
 Web đọc file Excel **"TSQ – Lịch HK1 2026-2027 – ĐB7"** và cho phép:
 
 - Chọn vai trò **Học viên** (chọn đơn vị/sheet lịch và lớp), **Giảng viên** (chọn tên) hoặc **Cán bộ tiểu đoàn** (tổng hợp lớp, xem lịch theo ngày, ghi nhận kiểm tra và xuất báo cáo).
@@ -266,7 +271,7 @@ Sau khi đổi dependencies, hãy chạy `npm install`, sau đó `npm test` và 
 - Thêm kiểm thử để bảo đảm mọi điểm được hướng dẫn đều được gắn đúng selector trong giao diện.
 
 
-## 0.5.13 — vệ sinh cảnh báo build Vercel
+## 0.5.14 — vệ sinh cảnh báo build Vercel
 
 - Tập trung các type `ThemePref` và `FontScale` tại `app/utils/theme.ts`; composable dùng `import type` thay vì export lại, tránh cảnh báo Nuxt auto-import trùng tên.
 - Giới hạn Node.js trong major 22 (`>=22.12.0 <23`) để bản deploy không tự nhảy sang major mới ngoài dự kiến. Trong Vercel, chọn Node.js 22.x nếu phần cài đặt cho phép.

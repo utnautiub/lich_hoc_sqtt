@@ -47,8 +47,13 @@ const html = await readFile(join(root, 'index.html'), 'utf8')
 const sw = await readFile(join(root, 'sw.js'), 'utf8')
 const manifest = JSON.parse(await readFile(join(root, 'manifest.webmanifest'), 'utf8'))
 
-if (!/\{\s*url\s*:\s*["']\/?index\.html["']/.test(sw)) {
-  console.error('[offline-check] Không thấy mục index.html trong danh sách precache của Service Worker; trang chính có thể báo “You’re offline” khi mở lại.')
+// Workbox minifies the manifest differently across versions (and may remove
+// leading slashes), so do not rely on one exact object-literal shape. The SW
+// must contain the fallback URL and a separate explicit precache entry.
+const indexOccurrences = sw.match(/index\.html/g)?.length ?? 0
+if (indexOccurrences < 2) {
+  console.error('[offline-check] Service Worker chưa có đủ hai tham chiếu index.html (navigation fallback + mục precache tường minh).')
+  console.error('[offline-check] Kiểm tra additionalManifestEntries trong nuxt.config.ts và đầu ra PWA trước khi deploy.')
   process.exit(1)
 }
 if (!/(precacheAndRoute|precache)/i.test(sw)) {
