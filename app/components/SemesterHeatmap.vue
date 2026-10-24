@@ -156,6 +156,7 @@ function periodList(items: ViewSession[]): string {
 
 <template>
   <Panel
+    tour-id="heatmap"
     title="Mật độ tiết học"
     :caption="`Tổng ${totalPeriods} tiết học từ ${formatShort(data.meta.firstDate)} đến ${formatShort(data.meta.lastDate)}. Độ đậm thể hiện tổng số tiết. Di chuột hoặc chạm một ô để xem số môn và lịch trong ngày.`"
   >

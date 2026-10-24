@@ -18,6 +18,7 @@ const detail = ref<ViewSession | null>(null) // buổi học đang xem chi tiế
 const jumpDate = ref('') // yêu cầu "nhảy tới ngày" cho khối lịch ngày
 const subjectPreset = ref<{ code: string; n: number } | null>(null)
 const focusToken = ref(0) // tăng để đưa con trỏ vào ô tìm kiếm
+const guideToken = ref(0) // tăng để mở lại hướng dẫn tương tác
 let timer: ReturnType<typeof setInterval> | undefined
 
 /** Phím tắt Ctrl/⌘ + K: mở mục Tìm và đưa con trỏ vào ô tìm kiếm. */
@@ -32,6 +33,10 @@ function openSearch() {
   detail.value = null
   tab.value = 'search'
   focusToken.value++
+}
+
+function requestGuide() {
+  guideToken.value++
 }
 
 onMounted(() => {
@@ -188,10 +193,13 @@ function goSubject(code: string) {
 
   <RolePicker v-else-if="step === 'role' && set" :set="set" :profile="profile" @confirm="onConfirm" @cancel="changing = false" />
 
-  <BattalionDashboard v-else-if="step === 'cadre' && set" :set="set" @change-role="changing = true" @upload="uploading = true" />
+  <div v-else-if="step === 'cadre' && set" class="min-h-screen">
+    <BattalionDashboard :set="set" @change-role="changing = true" @upload="uploading = true" @guide="requestGuide" />
+    <GuideTour role="cadre" :tab="tab" :launch-token="guideToken" @update:tab="tab = $event" />
+  </div>
 
   <div v-else-if="step === 'dash' && data" class="min-h-screen">
-    <AppHeader v-model:tab="tab" :who="who" :mode="mode" @search="openSearch" />
+    <AppHeader v-model:tab="tab" :who="who" :mode="mode" @search="openSearch" @guide="requestGuide" />
 
     <div class="frame">
       <main class="pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-0">
@@ -261,6 +269,7 @@ function goSubject(code: string) {
           @change-role="changing = true"
           @upload="uploading = true"
           @clear="onClear"
+          @guide="requestGuide"
         />
 
         <AppFooter v-if="tab === 'home' || tab === 'settings'" :data="data" :remember="profile.remember" />
@@ -270,5 +279,6 @@ function goSubject(code: string) {
     <BottomNav v-model:tab="tab" :mode="mode" />
 
     <SessionSheet :data="data" :view="view" :session="detail" :period-times="profile.periodTimes" :mode="mode" @close="detail = null" @filter-subject="goSubject" />
+    <GuideTour :role="mode" v-model:tab="tab" :launch-token="guideToken" />
   </div>
 </template>

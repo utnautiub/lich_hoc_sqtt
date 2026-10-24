@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { Moon, Search, Sun } from '@lucide/vue'
+import { CircleHelp, Search } from '@lucide/vue'
 import { MAKEUP_NAV, NAV, type TabKey } from '~/utils/nav'
 
 const props = defineProps<{ who: string; mode: 'student' | 'lecturer'; tab: TabKey }>()
 const navItems = computed(() => props.mode === 'student' ? [NAV[0]!, NAV[1]!, MAKEUP_NAV, ...NAV.slice(2)] : NAV)
-const emit = defineEmits<{ (e: 'update:tab', v: TabKey): void; (e: 'search'): void }>()
-const { isDark, toggle } = useTheme()
+const emit = defineEmits<{ (e: 'update:tab', v: TabKey): void; (e: 'search'): void; (e: 'guide'): void }>()
 </script>
 
 <template>
@@ -41,10 +40,8 @@ const { isDark, toggle } = useTheme()
         <Search class="size-3.5" />Tìm…<kbd class="mono ml-3 rounded border bg-background px-1 text-[10px]">Ctrl K</kbd>
       </button>
 
-      <Button variant="ghost" size="icon" class="-mr-2 size-9" :aria-label="isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'" @click="toggle">
-        <Sun v-if="isDark" class="size-[18px]" />
-        <Moon v-else class="size-[18px]" />
-      </Button>
+      <Button variant="outline" size="sm" class="h-9 gap-1.5 px-2.5" aria-label="Hướng dẫn sử dụng" title="Hướng dẫn sử dụng" @click="emit('guide')"><CircleHelp class="size-4" /><span>Hướng dẫn</span></Button>
+      <ThemeCycleButton />
     </div>
   </header>
 </template>

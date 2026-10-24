@@ -19,7 +19,7 @@ watch(kind, (value) => { if (value === 'month') selected.value = '' })
 </script>
 
 <template>
-  <Panel title="Lịch" flush>
+  <Panel tour-id="calendar-view" title="Lịch" flush>
     <template #action>
       <Seg
         v-model="kind"

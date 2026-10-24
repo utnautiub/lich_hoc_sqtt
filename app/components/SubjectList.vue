@@ -42,7 +42,7 @@ function parts(s: Subject): string {
 <template>
   <Panel title="Môn học" :count="rows.length" flush caption="Fig. 4. Số tiết, tín chỉ và giảng viên lấy nguyên văn từ danh mục. &quot;Buổi&quot; là số ô trong thời khóa biểu (thường 2 tiết).">
     <ul class="border-t md:grid md:grid-cols-2">
-      <li v-for="r in rows" :key="r.subject.id" class="relative space-y-3 border-b px-4 py-4 md:odd:border-r">
+      <li v-for="r in rows" :key="r.subject.id" data-tour="subject-list" class="relative space-y-3 border-b px-4 py-4 md:odd:border-r">
         <span class="absolute inset-y-0 left-0 w-0.5" :class="colorOf(data, r.subject.code).dot" />
         <div>
           <div class="mono text-xs text-muted-foreground">{{ r.subject.code }} · {{ r.subject.group }}</div>

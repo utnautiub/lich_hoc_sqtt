@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TriangleAlert, Upload, ShieldCheck, Wifi, WifiOff } from '@lucide/vue'
+import { TriangleAlert, Upload, ShieldCheck, Wifi, WifiOff, Download } from '@lucide/vue'
 import { readWorkbook } from '~/utils/excel-reader'
 import { buildScheduleSet, detectSchedules, type DetectedSchedule, type ScheduleSet, type SheetInput } from '~/utils/schedule-core'
 
@@ -103,17 +103,32 @@ function onDrop(ev: DragEvent) {
       <div class="hatch screen-line-b h-4" aria-hidden="true" />
 
       <section class="screen-line-b space-y-4 px-4 py-5">
-        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-lg border px-3 py-2.5 text-xs">
-          <span class="flex items-center gap-1.5">
-            <Wifi v-if="install.online.value" class="size-3.5 text-muted-foreground" />
-            <WifiOff v-else class="size-3.5 text-muted-foreground" />
-            {{ install.online.value ? 'Đang có mạng' : 'Đang ngoại tuyến' }}
-          </span>
-          <span class="flex items-center gap-1.5">
-            <ShieldCheck v-if="install.offlineReady.value" class="size-3.5" />
-            <TriangleAlert v-else class="size-3.5 text-muted-foreground" />
-            {{ install.offlineReady.value ? 'Ứng dụng đã cache để dùng offline' : 'Chưa xác nhận cache offline' }}
-          </span>
+        <div class="space-y-2 rounded-lg border px-3 py-3">
+          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs">
+            <span class="flex items-center gap-1.5">
+              <Wifi v-if="install.online.value" class="size-3.5 text-muted-foreground" />
+              <WifiOff v-else class="size-3.5 text-muted-foreground" />
+              {{ install.online.value ? 'Đang có mạng' : 'Đang ngoại tuyến' }}
+            </span>
+            <span class="flex items-center gap-1.5">
+              <ShieldCheck v-if="install.offlineReady.value" class="size-3.5" />
+              <TriangleAlert v-else class="size-3.5 text-muted-foreground" />
+              {{ install.offlineReady.value ? 'Ứng dụng đã cache để dùng offline' : 'Chưa xác nhận cache offline' }}
+            </span>
+          </div>
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <Button variant="outline" class="shrink-0" :disabled="install.cacheBusy.value" @click="install.prepareOffline()">
+              <Download v-if="!install.cacheBusy.value" class="size-4" />
+              {{ install.cacheBusy.value ? 'Đang chuẩn bị…' : 'Chuẩn bị dùng offline' }}
+            </Button>
+            <p class="min-w-0 text-xs text-muted-foreground" role="status" aria-live="polite">
+              {{ install.cacheMessage.value || 'Nên chuẩn bị cache khi có mạng trước khi đem thiết bị ra khu vực mất sóng.' }}
+            </p>
+          </div>
+          <div v-if="install.cacheBusy.value" class="h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Tiến trình chuẩn bị offline" :aria-valuenow="install.cacheProgress.value" aria-valuemin="0" aria-valuemax="100">
+            <div class="h-full rounded-full bg-foreground transition-[width] duration-300" :style="{ width: `${install.cacheProgress.value}%` }" />
+          </div>
+          <p v-if="install.cachedAssetCount.value > 0" class="mono text-center text-xs text-muted-foreground">{{ install.cachedAssetCount.value }} tài nguyên đã có trong cache ứng dụng.</p>
         </div>
         <div
           class="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed p-9 text-center transition-colors"

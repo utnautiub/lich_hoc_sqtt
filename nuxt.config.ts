@@ -83,9 +83,10 @@ export default defineNuxtConfig({
     },
     workbox: {
       // The generated SPA entry and all chunks/styles/fonts/icons must be precached.
-      navigateFallback: '/',
+      navigateFallback: '/index.html',
       globPatterns: ['**/*.{js,mjs,css,html,png,svg,ico,webmanifest,json,txt,woff,woff2,ttf,webp,jpg,jpeg,avif,wasm}'],
-      maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+      // Cache các chunk lớn (ví dụ thư viện xử lý Excel) thay vì âm thầm bỏ qua do ngưỡng quá thấp.
+      maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
       cleanupOutdatedCaches: true,
       clientsClaim: true,
       skipWaiting: true,

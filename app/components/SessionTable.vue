@@ -142,7 +142,7 @@ function exportCsv() {
       </div>
     </template>
 
-    <div class="space-y-3 px-4 pb-4">
+    <div data-tour="search-filters" class="space-y-3 px-4 pb-4">
       <div class="relative">
         <Search class="absolute left-3 top-3 size-4 text-muted-foreground" />
         <Input id="session-search" v-model="f.q" class="h-11 pl-9 text-base" placeholder="Tìm môn học (không cần gõ dấu)" aria-label="Tìm môn học" />

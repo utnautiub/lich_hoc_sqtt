@@ -99,7 +99,7 @@ function removeRecord(id: string) {
 
 <template>
   <Panel title="Học bù" :count="ownerRecords.length" caption="Chọn môn đã nghỉ để tìm buổi học cùng môn ở lớp khác. Việc thêm chỉ lưu vào lịch cá nhân, không thay thế việc xin phép cán bộ hoặc giảng viên lớp tiếp nhận." flush>
-    <div class="space-y-4 px-4 pb-5 pt-1">
+    <div data-tour="makeup-search" class="space-y-4 px-4 pb-5 pt-1">
       <div class="rounded-xl border border-border bg-muted/20 p-3 sm:p-4">
         <div class="flex items-start gap-3">
           <div class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background"><GraduationCap class="size-5" /></div>

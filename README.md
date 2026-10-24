@@ -43,7 +43,7 @@ Ghi chú:
 - Thư viện đọc Excel là SheetJS **0.20.3** cài từ `cdn.sheetjs.com` (bản `xlsx` trên npm là 0.18.5, có lỗ hổng đã biết). Chỉ cần mạng lúc `npm install`; khi chạy, thư viện đã được đóng gói cùng ứng dụng, **không tải gì từ CDN**. Muốn cố định hẳn: tải file `.tgz`, bỏ vào `vendor/` và đổi dependency thành `file:vendor/xlsx-0.20.3.tgz`.
 - Nếu sau này muốn dùng shadcn-vue CLI để sinh component, kiểm tra alias trong `components.json` và tránh tạo component trùng tên với các component đang có trong `app/components/`.
 
-## 3. Cách dùng và giao diện (bản 0.5.4 — ưu tiên điện thoại)
+## 3. Cách dùng và giao diện (bản 0.5.11 — hướng dẫn tương tác, ưu tiên điện thoại)
 
 1. Mở web → chọn/kéo file `.xlsx`. Ứng dụng liệt kê các lịch tìm thấy và tự ghép danh mục (chỉnh được).
 2. Chọn **Học viên** (đơn vị/sheet lịch → lớp), **Giảng viên** (gộp mọi sheet) hoặc **Cán bộ tiểu đoàn** (tổng hợp và ghi nhận kiểm tra cho các lớp).
@@ -58,6 +58,14 @@ Ghi chú:
 | **Cài đặt** | Giao diện, xuất `.ics`, giờ học, cài ứng dụng/offline, tra cứu mã môn, dữ liệu, cảnh báo — dạng mục gập gọn |
 
 **Màn hình Cán bộ tiểu đoàn** là màn hình quản lý riêng, không nằm trong năm mục trên: tổng hợp lớp theo đơn vị/sheet, lọc ngày và trạng thái kiểm tra, xem buổi học của từng lớp, đánh dấu đã kiểm tra, ghi chú, in hoặc xuất báo cáo CSV.
+
+### Hướng dẫn trực quan theo vai trò (bản 0.5.11)
+
+- Lần đầu vào màn hình sau khi chọn vai trò, ứng dụng tự mở tour hướng dẫn; mỗi vai trò có nội dung riêng: **Học viên**, **Giảng viên** và **Cán bộ tiểu đoàn**.
+- Tour làm tối phần còn lại của màn hình và khoanh vùng đang giải thích; chú thích chữ lớn, nút **Quay lại**, **Tiếp theo**, **Hoàn tất** và **Bỏ qua hướng dẫn**, phù hợp dùng trên điện thoại hoặc màn hình cảm ứng.
+- Học viên được hướng dẫn xem lịch hôm nay, lịch tuần/tháng, mật độ tiết, tìm buổi, học bù, môn học và cài offline. Giảng viên được hướng dẫn tìm lịch và tra môn phụ trách. Cán bộ tiểu đoàn được hướng dẫn lọc ngày/đơn vị, xem danh sách lớp, ghi nhận kiểm tra, ghi chú và xuất báo cáo.
+- Có thể mở lại bằng nút **Hướng dẫn** ở thanh trên; trong Cài đặt cũng có nút **Hướng dẫn sử dụng**. Tour tự nhớ đã xem riêng theo từng vai trò trên thiết bị, không cần mạng sau khi ứng dụng đã tải.
+
 
 Chạm vào **bất kỳ buổi học nào** để mở bảng chi tiết (ngày, tiết, giờ, lớp, giảng viên, *buổi thứ n/N*, buổi kế tiếp, nút xem mọi buổi của môn).
 
@@ -80,7 +88,7 @@ Lấy cảm hứng từ chanhdai.com (tối giản, "pixel-perfect"), viết l�
 
 ### Dễ nhìn, dịu mắt
 
-- **3 giao diện + tự động**: *Sáng* (trắng, chữ đen mềm), *Dịu mắt* (nền kem ấm), *Tối* (nền gần đen, chữ xám sáng — không dùng trắng thuần). Nút mặt trăng/mặt trời ở thanh trên đổi nhanh sáng ⇄ tối.
+- **3 giao diện + tự động**: *Sáng* (trắng, chữ đen mềm), *Dịu mắt* (nền kem ấm), *Tối* (nền gần đen, chữ xám sáng — không dùng trắng thuần). Nút giao diện ở thanh trên đổi nhanh theo vòng Sáng → Kem → Tối → Sáng; nếu đang để Tự động, bấm một lần sẽ chuyển sang Kem. Nút hiển thị rõ giao diện hiện tại và chú thích giao diện tiếp theo.
 - **Cỡ chữ 3 mức** (Nhỏ / Vừa / Lớn), nhớ lại lần sau; giao diện không bị chớp sáng khi mở lên.
 - Màn hình cảm ứng: mọi nút và ô nhập cao tối thiểu **44 px**; chữ phụ không nhỏ hơn 12 px; tôn trọng chế độ "giảm chuyển động" của hệ điều hành.
 
@@ -101,7 +109,7 @@ Web/PWA không hẹn giờ thông báo đáng tin cậy khi đã đóng ứng d�
 npm test     # node --experimental-strip-types --test tests/schedule-core.test.ts tests/multi.test.ts tests/features.test.ts
 ```
 
-50 test chạy trên **hai file thật** (đã xuất sang `tests/fixtures/`):
+51 test chạy trên **hai file thật** (đã xuất sang `tests/fixtures/`):
 
 - **File một tiểu đoàn (ĐB7)**: 196 ngày liên tục, 2640/2640 ô khớp đáp án tính độc lập, GV1/GV2, môn chung khối, nhắc ngày mai, bộ lọc, CSV, lịch tháng, tiến độ, `.ics`.
 - **Tiện ích** (`features.test.ts`): buổi tiếp theo (trước giờ / đang học / sau giờ / qua ngày / hôm nay nghỉ lễ / hết lịch, có và không có giờ), kỳ thi sắp tới khớp đáp án độc lập, sự kiện lớn (gộp nghỉ Tết 14 ngày, loại chào cờ/khám sức khỏe), văn bản chia sẻ, buổi thứ n/N, khoảng ngày nhanh, mật độ buổi học theo ngày (biểu đồ nhiệt).
@@ -111,15 +119,21 @@ Hiệu năng đo trên file nhiều tiểu đoàn (Node): nhận diện 0,4 s, d
 
 Dùng cho học kỳ mới: `python3 scripts/dump_multi.py "file-moi.xlsx"` (hoặc `dump_fixture.py` cho file một tiểu đoàn) rồi cập nhật ngày bắt đầu `START` và các giá trị mong đợi trong test.
 
+### Nút chuẩn bị offline (bản 0.5.9)
+
+- Nút **Chuẩn bị dùng offline** có ở cả màn hình tải file ban đầu và Cài đặt. Khi có mạng, nút đăng ký/cập nhật Service Worker, chờ kích hoạt rồi kiểm tra cache precache có `index.html` và các tài nguyên hay chưa.
+- Giao diện hiển thị trạng thái, bước xử lý và số tài nguyên tìm thấy trong precache. Nếu đang mất mạng nhưng cache chưa sẵn sàng, ứng dụng báo cần kết nối mạng để chuẩn bị lần đầu; nút không giả vờ đã cache khi chưa có trang chính.
+- Dùng nút này trên bản production qua HTTPS hoặc `localhost`, không dùng `npm run dev`. Sau khi báo sẵn sàng, nên tải lại trang một lần rồi kiểm tra bằng cách tắt mạng.
+
 ## 5. PWA / offline và triển khai
 
-- Service Worker của bản production precache trang SPA, toàn bộ JavaScript/CSS, font, manifest và icon. Tăng ngưỡng tài nguyên tối đa được precache lên 5 MB để tránh bỏ sót bundle lớn; cache cũ tự được dọn và bản mới tự cập nhật.
+- Service Worker của bản production precache trang SPA (`/index.html`), JavaScript/CSS, font, manifest và icon. Fallback điều hướng trỏ thẳng đến `/index.html` trong precache (không trỏ `/`, tránh lệch cache key khiến trình duyệt báo “You're offline” khi mở lại). Tài nguyên đơn lẻ tối đa 20 MB; cache cũ tự được dọn và bản mới tự cập nhật.
 - `readWorkbook()` đọc file người dùng chọn trực tiếp bằng `File.arrayBuffer()` và phân tích trên trình duyệt. Không có API upload; việc chọn file Excel vẫn hoạt động khi không có mạng, miễn là chính ứng dụng đã được tải/cache trước đó.
-- Build tĩnh: `npm run generate` → thư mục `.output/public`.
+- Build tĩnh: `npm run generate` → thư mục `.output/public`. Lệnh này tự chạy `scripts/check-offline-build.mjs`, kiểm tra `index.html`, `sw.js`, manifest và tài nguyên cục bộ trước khi báo thành công.
 - **Kiểm thử offline trên máy tính:** khi dependencies đã cài, chạy `npm run generate`, rồi `npm run preview:offline` và mở `http://localhost:4173` khi đang có mạng. Chờ Service Worker hoạt động; trong DevTools → Application → Service Workers, trạng thái phải là activated/running. Sau đó chọn Network → Offline (hoặc tắt Wi-Fi), tải lại trang và thử nạp file Excel từ ổ đĩa. Trình preview tĩnh chạy trên `localhost` để trình duyệt cho phép Service Worker.
 - **Không dùng `npm run dev` để kiểm tra offline.** Service Worker dev đang tắt có chủ ý để tránh cache HMR gây sai kết quả. Bản build production/preview mới là cách kiểm tra đúng.
 - **Cloudflare Pages:** Build command `npm run generate`, Output directory `.output/public`, Node 20+. Cần HTTPS (Pages có sẵn) để Service Worker hoạt động.
-- **Lần đầu bắt buộc phải mở ứng dụng khi có mạng** để tải các tài nguyên và cài Service Worker. Sau khi trạng thái offline đã sẵn sàng, người dùng có thể mở lại ứng dụng, chọn file Excel trong thiết bị và xem lịch mà không cần kết nối mạng. Bật “Ghi nhớ lịch” để lưu lịch đã phân tích cho lần mở tiếp theo; file Excel gốc không được lưu.
+- **Lần đầu bắt buộc phải mở ứng dụng khi có mạng qua HTTPS hoặc localhost** để tải các tài nguyên và cài Service Worker. Chờ mục Cài đặt báo Service Worker đang kiểm soát trang; nếu đang cập nhật từ phiên bản cũ, hãy mở ứng dụng khi có mạng một lần để nhận `sw.js` mới rồi tải lại. Sau khi trạng thái offline đã sẵn sàng, người dùng có thể mở lại ứng dụng, chọn file Excel trong thiết bị và xem lịch mà không cần kết nối mạng. Bật “Ghi nhớ lịch” để lưu lịch đã phân tích cho lần mở tiếp theo; file Excel gốc không được lưu.
 - Nếu thử offline sau khi nâng phiên bản: DevTools → Application → Service Workers → *Unregister*, Storage → *Clear site data*, mở lại trang khi có mạng và chờ cache hoàn tất trước khi ngắt mạng.
 
 ## 6. Quyền riêng tư — dữ liệu nào được lưu
@@ -218,7 +232,7 @@ Sau khi đổi dependencies, hãy chạy `npm install`, sau đó `npm test` và 
 ## 0.5.5 — icon không viền ngoài và chế độ offline
 
 - Tạo lại icon từ duy nhất hình lịch số **10**; bỏ tile/khung vuông ngoài. Đồng bộ favicon, icon 32/192/512, Apple Touch Icon và maskable icon từ cùng một artwork; bản maskable có nền kem phẳng và đặt hình lịch trong vùng an toàn cho phép hệ điều hành cắt hình. File nguồn PNG nền trong suốt nằm ở `lich-hoc-icon-10-transparent.png`.
-- Bổ sung precache rõ ràng cho các loại tài nguyên và ngưỡng 5 MB, đồng thời thêm máy chủ preview tĩnh không cần cài thêm package để kiểm tra offline ở `localhost:4173`.
+- Bổ sung precache rõ ràng cho các loại tài nguyên và ngưỡng 20 MB, đồng thời thêm máy chủ preview tĩnh không cần cài thêm package để kiểm tra offline ở `localhost:4173`.
 - Luồng Excel dùng File API ngay trên thiết bị; chọn file không cần kết nối mạng sau khi ứng dụng đã được cache.
 
 
@@ -228,3 +242,20 @@ Sau khi đổi dependencies, hãy chạy `npm install`, sau đó `npm test` và 
 - Đổi số liệu mật độ từ số mục lịch sang tổng tiết thực tế (ví dụ tiết 1–2 tính là 2 tiết).
 - Bổ sung thống kê môn duy nhất và chi tiết từng môn, số tiết, khung tiết, loại tiết, lớp và giảng viên trong bảng xem nhanh.
 - Ngày chỉ có sự kiện được hiển thị riêng, không bị tính nhầm thành tiết học.
+
+
+## 0.5.8 — sửa offline shell
+
+- Workbox điều hướng fallback trực tiếp `/index.html` thay vì `/`, để dùng đúng URL được precache khi khởi chạy PWA ngoại tuyến.
+- Tăng giới hạn mỗi tài nguyên precache từ 5 MB lên 20 MB để tránh bỏ sót chunk lớn.
+- Trạng thái offline chỉ báo sẵn sàng khi Service Worker active và đang kiểm soát trang hiện tại.
+- `npm run generate` kiểm tra đầu ra static: `index.html`, `sw.js`, manifest, logic precache và tham chiếu tài nguyên cục bộ; build sẽ báo lỗi rõ nếu thiếu offline shell.
+
+
+## 0.5.11 — hướng dẫn trực quan và chuyển giao diện 3 chế độ
+
+- Nút đổi giao diện ở thanh trên chuyển lần lượt **Sáng → Kem → Tối → Sáng**; khi đang ở chế độ Tự động, nhấn nút sẽ chuyển sang Kem. Nút có nhãn giao diện hiện tại và mô tả hỗ trợ trình đọc màn hình.
+
+- Thêm tour tương tác với vùng được khoanh/focus, nền làm tối, chú thích lớn và tiến trình từng bước cho cả ba vai trò.
+- Tour tự chạy một lần riêng cho mỗi vai trò; hoàn tất/bỏ qua được lưu cục bộ để không làm phiền ở lần mở sau. Có thể khởi chạy lại từ nút **Hướng dẫn** ở thanh trên hoặc trong Cài đặt.
+- Thêm kiểm thử để bảo đảm mọi điểm được hướng dẫn đều được gắn đúng selector trong giao diện.

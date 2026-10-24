@@ -5,13 +5,12 @@ import {
   CalendarDays,
   Check,
   CheckCircle2,
+  CircleHelp,
   ClipboardCheck,
   FileUp,
-  Moon,
   Printer,
   Search,
   ShieldCheck,
-  Sun,
   Users,
   X,
 } from '@lucide/vue'
@@ -23,6 +22,7 @@ const props = defineProps<{ set: ScheduleSet }>()
 const emit = defineEmits<{
   (e: 'change-role'): void
   (e: 'upload'): void
+  (e: 'guide'): void
 }>()
 
 interface InspectionRecord {
@@ -49,7 +49,6 @@ interface DailyClassRow extends ClassRow {
 }
 
 const STORAGE_KEY = 'lichhoc:v1:inspections'
-const { isDark, toggle } = useTheme()
 const selectedDate = ref(todayISO())
 const scheduleFilter = ref('all')
 const statusFilter = ref('all')
@@ -271,7 +270,7 @@ function formatCheckedAt(value?: string): string {
 
 <template>
   <div class="min-h-screen">
-    <header class="screen-line-b sticky top-0 z-30 bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur print:hidden">
+    <header data-tour="cadre-header" class="screen-line-b sticky top-0 z-30 bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur print:hidden">
       <div class="frame flex min-h-12 flex-wrap items-center gap-3 px-4 py-2">
         <div class="flex min-w-0 flex-1 items-center gap-2">
           <ShieldCheck class="size-5 shrink-0" />
@@ -287,9 +286,8 @@ function formatCheckedAt(value?: string): string {
           <button type="button" class="flex h-9 items-center gap-1.5 rounded-md border border-input px-2.5 text-sm shadow-sm transition-colors hover:bg-accent" @click="emit('upload')">
             <FileUp class="size-4" /><span class="hidden sm:inline">Nạp lịch mới</span><span class="sm:hidden">Nạp lịch</span>
           </button>
-          <button type="button" class="flex size-9 items-center justify-center rounded-md border border-input shadow-sm transition-colors hover:bg-accent" :aria-label="isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'" @click="toggle">
-            <Sun v-if="isDark" class="size-4" /><Moon v-else class="size-4" />
-          </button>
+          <button type="button" class="flex h-9 items-center gap-1.5 rounded-md border border-input px-2.5 text-sm shadow-sm hover:bg-accent" aria-label="Hướng dẫn sử dụng" @click="emit('guide')"><CircleHelp class="size-4" /><span>Hướng dẫn</span></button>
+          <ThemeCycleButton />
         </div>
       </div>
     </header>
@@ -310,7 +308,7 @@ function formatCheckedAt(value?: string): string {
           </div>
         </section>
 
-        <section class="screen-line-b px-4 py-4">
+        <section data-tour="cadre-stats" class="screen-line-b px-4 py-4">
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <article class="rounded-lg border border-border p-3">
               <div class="mono text-[11px] text-muted-foreground">ĐƠN VỊ / LỊCH</div>
@@ -334,7 +332,7 @@ function formatCheckedAt(value?: string): string {
           </div>
         </section>
 
-        <section class="screen-line-b px-4 py-5 print:hidden">
+        <section data-tour="cadre-filters" class="screen-line-b px-4 py-5 print:hidden">
           <div class="mb-3 flex items-center gap-2">
             <Search class="size-4 text-muted-foreground" />
             <h2 class="font-semibold">Lọc danh sách kiểm tra</h2>
@@ -369,13 +367,13 @@ function formatCheckedAt(value?: string): string {
               <button v-if="!isCurrentDay" type="button" class="flex h-9 items-center gap-1.5 rounded-md border border-input px-3 text-sm shadow-sm hover:bg-accent" @click="selectedDate = todayISO()">Hôm nay</button>
               <button v-if="firstUpcomingDate" type="button" class="flex h-9 items-center gap-1.5 rounded-md border border-input px-3 text-sm shadow-sm hover:bg-accent" @click="selectedDate = firstUpcomingDate"><CalendarDays class="size-4" />Ngày có lịch tiếp theo</button>
               <button type="button" class="flex h-9 items-center gap-1.5 rounded-md border border-input px-3 text-sm shadow-sm hover:bg-accent" @click="printReport"><Printer class="size-4" />In</button>
-              <button type="button" class="flex h-9 items-center gap-1.5 rounded-md border border-input px-3 text-sm shadow-sm hover:bg-accent" @click="exportReport"><ArrowDownToLine class="size-4" />Xuất CSV</button>
+              <button data-tour="cadre-export" type="button" class="flex h-9 items-center gap-1.5 rounded-md border border-input px-3 text-sm shadow-sm hover:bg-accent" @click="exportReport"><ArrowDownToLine class="size-4" />Xuất CSV</button>
             </div>
           </div>
         </section>
 
         <section class="screen-line-b">
-          <header class="flex flex-wrap items-end justify-between gap-2 px-4 pb-3 pt-5">
+          <header data-tour="cadre-class-list" class="flex flex-wrap items-end justify-between gap-2 px-4 pb-3 pt-5">
             <div>
               <p class="mono text-[11px] text-muted-foreground">{{ formatVN(selectedDate) }} · {{ scheduleFilter === 'all' ? 'TẤT CẢ LỊCH' : scheduleOptions.find((x) => x.value === scheduleFilter)?.label }}</p>
               <h2 class="mt-1 text-xl font-semibold tracking-tight">Danh sách lớp <span class="mono ml-1 text-xs font-normal text-muted-foreground">({{ visibleRows.length }})</span></h2>
@@ -408,10 +406,10 @@ function formatCheckedAt(value?: string): string {
                   </div>
                 </div>
                 <div class="flex shrink-0 flex-wrap gap-2 print:hidden">
-                  <button type="button" class="flex h-10 items-center gap-1.5 rounded-md border px-3 text-sm font-medium shadow-sm transition-colors hover:bg-accent" :class="getRecord(row).checked ? 'border-emerald-700/40 bg-emerald-50/70 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100' : 'border-input'" :aria-pressed="getRecord(row).checked" @click="setChecked(row)">
+                  <button data-tour="cadre-check" type="button" class="flex h-10 items-center gap-1.5 rounded-md border px-3 text-sm font-medium shadow-sm transition-colors hover:bg-accent" :class="getRecord(row).checked ? 'border-emerald-700/40 bg-emerald-50/70 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100' : 'border-input'" :aria-pressed="getRecord(row).checked" @click="setChecked(row)">
                     <Check v-if="getRecord(row).checked" class="size-4" /><ClipboardCheck v-else class="size-4" />{{ getRecord(row).checked ? 'Bỏ đánh dấu' : 'Đánh dấu đã kiểm tra' }}
                   </button>
-                  <button type="button" class="flex h-10 items-center gap-1.5 rounded-md border border-input px-3 text-sm shadow-sm hover:bg-accent" :aria-expanded="!!expandedNotes[entryId(row)]" @click="toggleNote(row)">
+                  <button data-tour="cadre-note" type="button" class="flex h-10 items-center gap-1.5 rounded-md border border-input px-3 text-sm shadow-sm hover:bg-accent" :aria-expanded="!!expandedNotes[entryId(row)]" @click="toggleNote(row)">
                     {{ getRecord(row).note ? 'Sửa ghi chú' : 'Ghi chú' }}
                   </button>
                 </div>

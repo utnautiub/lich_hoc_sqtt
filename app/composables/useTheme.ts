@@ -1,3 +1,4 @@
+import { nextTheme } from '~/utils/theme'
 export type ThemePref = 'light' | 'warm' | 'dark' | 'system'
 export type FontScale = 'sm' | 'md' | 'lg'
 
@@ -58,9 +59,9 @@ export function useTheme() {
     apply()
   }
 
-  /** Nút đổi nhanh ở thanh trên: sáng ⇄ tối. */
+  /** Nút đổi nhanh: sáng → kem → tối → sáng; nếu đang tự động thì chuyển sang kem. */
   function toggle() {
-    set(isDark.value ? 'light' : 'dark')
+    set(nextTheme(pref.value))
   }
 
   return { pref, scale, isDark, init, set, setScale, toggle }

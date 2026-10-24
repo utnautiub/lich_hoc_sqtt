@@ -3,11 +3,11 @@
  * Khối nội dung kiểu chanhdai.com: tiêu đề lớn + số đếm nhỏ dạng mono, đường kẻ ngang hết màn hình,
  * và dải sọc chéo ngăn cách ở dưới. `flush` = nội dung sát hai mép khung (dùng cho danh sách có đường kẻ).
  */
-defineProps<{ title?: string; count?: number | string; caption?: string; flush?: boolean; noHatch?: boolean }>()
+defineProps<{ title?: string; count?: number | string; caption?: string; flush?: boolean; noHatch?: boolean; tourId?: string }>()
 </script>
 
 <template>
-  <section class="screen-line-b">
+  <section :data-tour="tourId" class="screen-line-b">
     <header v-if="title || $slots.action" class="flex flex-wrap items-center justify-between gap-3 px-4 pb-3 pt-5">
       <h2 v-if="title" class="text-balance text-xl font-semibold tracking-tight sm:text-2xl">
         {{ title }}<sup v-if="count != null" class="mono ml-1 align-super text-xs font-normal text-muted-foreground">({{ count }})</sup>

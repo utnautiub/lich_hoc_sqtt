@@ -82,7 +82,7 @@ async function share() {
 </script>
 
 <template>
-  <Panel title="Lịch ngày" :caption="`Fig. 2. ${summary.weekday}, ${formatShort(date)}${summary.week ? ' · ' + summary.week : ''}`" flush>
+  <Panel tour-id="day-schedule" title="Lịch ngày" :caption="`Fig. 2. ${summary.weekday}, ${formatShort(date)}${summary.week ? ' · ' + summary.week : ''}`" flush>
     <template #action>
       <Button variant="outline" size="sm" class="h-8" @click="share"><Share2 class="mr-1.5 size-3.5" />Chia sẻ</Button>
     </template>

@@ -29,7 +29,7 @@ const when = computed(() => {
   <template v-if="nu">
     <button
       type="button"
-      class="screen-line-b relative flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/40 active:bg-muted"
+      data-tour="next-up" class="screen-line-b relative flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/40 active:bg-muted"
       @click="emit('pick', nu.session)"
     >
       <span class="absolute inset-y-0 left-0 w-0.5" :class="colorOf(data, nu.session.code).dot" />

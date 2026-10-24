@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CalendarPlus, Download, FileUp, ShieldCheck, Trash2, TriangleAlert, UserRound, Wifi, WifiOff } from '@lucide/vue'
+import { CalendarPlus, CircleHelp, Download, FileUp, ShieldCheck, Trash2, TriangleAlert, UserRound, Wifi, WifiOff } from '@lucide/vue'
 import { DEFAULT_PERIOD_TIMES, fold, formatVN, toIcs, type ScheduleData, type ScheduleSet, type ViewSession } from '~/utils/schedule-core'
 import type { Profile } from '~/composables/useSchedule'
 import type { FontScale, ThemePref } from '~/composables/useTheme'
@@ -12,6 +12,7 @@ const emit = defineEmits<{
   (e: 'change-role'): void
   (e: 'upload'): void
   (e: 'clear'): void
+  (e: 'guide'): void
 }>()
 
 const { pref, scale, set: setTheme, setScale } = useTheme()
@@ -20,7 +21,7 @@ const masterOpen = ref(false)
 
 const THEMES: Array<{ v: ThemePref; label: string; hint: string }> = [
   { v: 'light', label: 'Sáng', hint: 'Trắng, chữ đen mềm' },
-  { v: 'warm', label: 'Dịu mắt', hint: 'Nền kem ấm' },
+  { v: 'warm', label: 'Kem', hint: 'Nền kem ấm, dịu mắt' },
   { v: 'dark', label: 'Tối', hint: 'Nền gần đen' },
   { v: 'system', label: 'Tự động', hint: 'Theo điện thoại' },
 ]
@@ -70,9 +71,9 @@ function setTime(p: string, v: string) {
 
 <template>
   <div>
-    <header class="screen-line-b px-4 pb-4 pt-6">
-      <p class="mono text-xs text-muted-foreground">Fig. 5. Tùy chỉnh</p>
-      <h2 class="mt-1 text-2xl font-semibold tracking-tight">Cài đặt</h2>
+    <header class="screen-line-b flex flex-wrap items-end justify-between gap-3 px-4 pb-4 pt-6">
+      <div><p class="mono text-xs text-muted-foreground">Fig. 5. Tùy chỉnh</p><h2 class="mt-1 text-2xl font-semibold tracking-tight">Cài đặt</h2></div>
+      <Button variant="outline" class="min-h-11" @click="emit('guide')"><CircleHelp class="mr-1.5 size-4" />Hướng dẫn sử dụng</Button>
     </header>
 
     <AccordionCard title="Hiển thị" hint="Màu nền và cỡ chữ cho dễ nhìn" open>
@@ -93,7 +94,7 @@ function setTime(p: string, v: string) {
           </button>
         </div>
       </div>
-      <div class="space-y-2">
+      <div data-tour="settings-display" class="space-y-2 rounded-lg border border-border p-3">
         <div class="mono text-xs text-muted-foreground">CỠ CHỮ</div>
         <div class="grid grid-cols-3 gap-2">
           <button
@@ -109,7 +110,7 @@ function setTime(p: string, v: string) {
           </button>
         </div>
       </div>
-      <p class="text-sm text-muted-foreground">Gợi ý: dùng "Dịu mắt" hoặc "Tối" khi xem buổi tối; tăng cỡ chữ nếu phải đưa điện thoại ra xa.</p>
+      <p class="text-sm text-muted-foreground">Gợi ý: dùng "Kem" hoặc "Tối" khi xem buổi tối; tăng cỡ chữ nếu phải đưa điện thoại ra xa.</p>
     </AccordionCard>
 
     <AccordionCard title="Nhắc lịch trên điện thoại" hint="Xuất file .ics vào Google / Apple / Outlook Calendar">
@@ -144,14 +145,14 @@ function setTime(p: string, v: string) {
       </div>
     </AccordionCard>
 
-    <AccordionCard title="Cài ứng dụng & dùng offline" hint="Thêm vào màn hình chính và kiểm tra trạng thái ngoại tuyến">
+    <AccordionCard tour-id="settings-offline" title="Cài ứng dụng & dùng offline" hint="Thêm vào màn hình chính và kiểm tra trạng thái ngoại tuyến">
       <p v-if="install.standalone.value" class="text-sm">Đang chạy dưới dạng ứng dụng đã cài.</p>
       <template v-else>
         <Button v-if="install.canInstall.value" @click="install.install()"><Download class="mr-1.5 size-4" />Cài ứng dụng lên màn hình chính</Button>
         <p v-else-if="install.ios.value" class="text-sm">iPhone/iPad: mở bằng <b>Safari</b> → nút <b>Chia sẻ</b> → <b>Thêm vào MH chính</b>.</p>
         <p v-else class="text-sm">Android/Chrome: menu <b>⋮</b> → <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>). Windows: biểu tượng cài đặt ở thanh địa chỉ Chrome/Edge.</p>
       </template>
-      <div class="mt-3 space-y-2 rounded-lg border p-3">
+      <div class="mt-3 space-y-3 rounded-lg border p-3">
         <div class="flex items-center gap-2 text-sm">
           <Wifi v-if="install.online.value" class="size-4 shrink-0 text-muted-foreground" />
           <WifiOff v-else class="size-4 shrink-0 text-muted-foreground" />
@@ -162,18 +163,31 @@ function setTime(p: string, v: string) {
           <TriangleAlert v-else class="mt-0.5 size-4 shrink-0 text-muted-foreground" />
           <p class="min-w-0">
             <b>{{ install.offlineReady.value ? 'Ứng dụng đã sẵn sàng offline' : 'Chưa xác nhận bộ nhớ offline' }}</b>
-            <span class="mt-0.5 block text-xs text-muted-foreground">{{ install.offlineReady.value ? 'Service Worker đã kích hoạt. Bạn có thể tắt mạng, mở lại ứng dụng và chọn file Excel từ thiết bị.' : 'Mở bản production/preview khi có mạng và chờ Service Worker kích hoạt. npm run dev không dùng để thử offline.' }}</span>
+            <span class="mt-0.5 block text-xs text-muted-foreground">{{ install.offlineReady.value ? 'Service Worker đang kiểm soát trang và đã tìm thấy cache trang chính.' : 'Nhấn “Chuẩn bị dùng offline” khi có mạng để đăng ký/cập nhật Service Worker và kiểm tra bộ nhớ cache. Không thử bằng npm run dev.' }}</span>
           </p>
         </div>
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <Button data-tour="offline-prepare-button" :disabled="install.cacheBusy.value" variant="outline" class="shrink-0" @click="install.prepareOffline()">
+            <Download v-if="!install.cacheBusy.value" class="size-4" />
+            <span>{{ install.cacheBusy.value ? 'Đang chuẩn bị…' : 'Chuẩn bị dùng offline' }}</span>
+          </Button>
+          <p class="min-w-0 text-xs text-muted-foreground" role="status" aria-live="polite">
+            {{ install.cacheMessage.value || 'Nút này sẽ đăng ký/cập nhật Service Worker và xác minh cache của bản ứng dụng hiện tại.' }}
+          </p>
+        </div>
+        <div v-if="install.cacheBusy.value" class="h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Tiến trình chuẩn bị offline" :aria-valuenow="install.cacheProgress.value" aria-valuemin="0" aria-valuemax="100">
+          <div class="h-full rounded-full bg-foreground transition-[width] duration-300" :style="{ width: `${install.cacheProgress.value}%` }" />
+        </div>
+        <p v-if="install.cachedAssetCount.value > 0" class="mono text-xs text-muted-foreground">Đã phát hiện {{ install.cachedAssetCount.value }} tài nguyên trong precache của ứng dụng.</p>
       </div>
-      <p class="mt-2 text-xs text-muted-foreground">File Excel được đọc ngay trên thiết bị, không tải lên máy chủ. Bật “Ghi nhớ” khi nạp file để lịch đã phân tích còn dùng được sau khi đóng ứng dụng. Lần đầu cài đặt cần mạng; sau khi đã cache thành công mới dùng hoàn toàn ngoại tuyến.</p>
+      <p class="mt-2 text-xs text-muted-foreground">File Excel được đọc ngay trên thiết bị, không tải lên máy chủ. Bật “Ghi nhớ” khi nạp file để lịch đã phân tích còn dùng được sau khi đóng ứng dụng. Lần đầu phải mở khi có mạng qua HTTPS/localhost và chuẩn bị cache thành công; sau đó mới dùng ngoại tuyến.</p>
     </AccordionCard>
 
     <AccordionCard title="Tra cứu mã môn" hint="Tổng hợp từ mọi danh mục, phát hiện mã trùng / thiếu" @toggle="(o) => (masterOpen = o)">
       <MasterCatalog v-if="masterOpen" :set="set" />
     </AccordionCard>
 
-    <AccordionCard title="Dữ liệu & vai trò" hint="Đổi lớp, tải file khác, xóa dữ liệu">
+    <AccordionCard tour-id="settings-role" title="Dữ liệu & vai trò" hint="Đổi lớp, tải file khác, xóa dữ liệu">
       <dl class="mono grid grid-cols-[6.5rem_1fr] gap-y-1.5 text-xs">
         <dt class="text-muted-foreground">Nguồn</dt>
         <dd class="min-w-0 break-words">{{ data.meta.gridSheet }} + {{ data.meta.catalogSheet }}</dd>
@@ -184,7 +198,7 @@ function setTime(p: string, v: string) {
         <dt class="text-muted-foreground">Đã nạp lúc</dt>
         <dd>{{ data.meta.importedAt.slice(0, 10).split('-').reverse().join('/') }}</dd>
       </dl>
-      <div class="grid gap-2 sm:flex sm:flex-wrap">
+      <div data-tour="settings-role-actions" class="grid gap-2 sm:flex sm:flex-wrap">
         <Button variant="outline" @click="emit('change-role')"><UserRound class="mr-1.5 size-4" />Đổi vai trò / lớp</Button>
         <Button variant="outline" @click="emit('upload')"><FileUp class="mr-1.5 size-4" />Tải file khác</Button>
         <Button variant="outline" class="text-destructive" @click="emit('clear')"><Trash2 class="mr-1.5 size-4" />Xóa dữ liệu trên thiết bị</Button>

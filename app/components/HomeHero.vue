@@ -18,7 +18,7 @@ const greeting = computed(() => {
 </script>
 
 <template>
-  <section class="screen-line-b px-4 pb-6 pt-7">
+  <section data-tour="home-summary" class="screen-line-b px-4 pb-6 pt-7">
     <p class="mono text-xs text-muted-foreground">Fig. 1. {{ WEEKDAYS[weekdayIndex(today)] }}, {{ formatVN(today) }}<template v-if="simulated"> (xem thử)</template></p>
     <h1 class="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">{{ greeting }}, {{ who }}</h1>
     <p class="mt-1 text-muted-foreground">{{ [data.meta.unit, data.meta.semester].filter(Boolean).join(' · ') }}</p>
