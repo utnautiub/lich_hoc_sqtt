@@ -189,8 +189,12 @@ function setTime(p: string, v: string) {
 
     <AccordionCard tour-id="settings-role" title="Dữ liệu & vai trò" hint="Đổi lớp, tải file khác, xóa dữ liệu">
       <dl class="mono grid grid-cols-[6.5rem_1fr] gap-y-1.5 text-xs">
-        <dt class="text-muted-foreground">Nguồn</dt>
+        <dt class="text-muted-foreground">Nguồn lịch</dt>
         <dd class="min-w-0 break-words">{{ data.meta.gridSheet }} + {{ data.meta.catalogSheet }}</dd>
+        <template v-if="data.meta.sourceFile">
+          <dt class="text-muted-foreground">File Excel</dt>
+          <dd class="min-w-0 break-words">{{ data.meta.sourceFile }}</dd>
+        </template>
         <dt class="text-muted-foreground">Phạm vi lịch</dt>
         <dd>{{ formatVN(data.meta.firstDate) }} – {{ formatVN(data.meta.lastDate) }}</dd>
         <dt class="text-muted-foreground">Phê duyệt</dt>

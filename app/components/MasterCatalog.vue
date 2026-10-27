@@ -39,7 +39,7 @@ function exportCsv() {
 <template>
   <div class="space-y-3">
     <p class="text-xs text-muted-foreground">
-      Gộp mọi sheet danh mục trong file theo mã môn để dễ tra cứu và phát hiện bất thường. Khi xem lịch, tên và giảng viên của từng lớp luôn tra theo
+      Gộp mọi sheet danh mục từ các lịch đã nạp theo mã môn để dễ tra cứu và phát hiện bất thường. Khi xem lịch, tên và giảng viên của từng lớp luôn tra theo
       <b>(lớp, mã môn)</b> trong đúng danh mục của lớp đó, nên mã bị dùng chung cho nhiều môn không làm sai lịch.
     </p>
 

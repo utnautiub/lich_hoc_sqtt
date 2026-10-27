@@ -48,6 +48,8 @@ export interface Subject {
   unit: string
   /** Tên sheet lịch mà môn này được gắn vào. */
   sheet: string
+  /** Tên file Excel nguồn, có giá trị khi nhập nhiều workbook. */
+  sourceFile?: string
 }
 
 export interface Session {
@@ -85,6 +87,8 @@ export interface ScheduleMeta {
   firstDate: string
   lastDate: string
   importedAt: string
+  /** Tên file Excel nguồn, được gắn khi nhập nhiều tệp. */
+  sourceFile?: string
 }
 
 export interface ScheduleData {
@@ -1372,6 +1376,105 @@ export interface ScheduleSet {
   schedules: ScheduleData[]
 }
 
+/** Kết quả gộp các workbook hợp lệ, chỉ loại bỏ lịch trùng khớp hoàn toàn. */
+export interface ScheduleSetDuplicate {
+  unit: string
+  sheet: string
+  classes: string[]
+  keptSourceFile: string
+  duplicateSourceFile: string
+}
+
+/** Hai bản cùng đơn vị/sheet/lớp nhưng nội dung khác nhau; không tự chọn bản thắng. */
+export interface ScheduleSetConflict {
+  unit: string
+  sheet: string
+  classes: string[]
+  firstSourceFile: string
+  otherSourceFile: string
+}
+
+export interface CombinedScheduleSets {
+  set: ScheduleSet
+  duplicates: ScheduleSetDuplicate[]
+  conflicts: ScheduleSetConflict[]
+}
+
+function scheduleImportIdentity(schedule: ScheduleData): string {
+  return [
+    fold(schedule.meta.unit),
+    fold(schedule.meta.gridSheet.trim()),
+    schedule.classes.map(fold).sort().join(','),
+  ].join('\u001d')
+}
+
+function scheduleImportSignature(schedule: ScheduleData): string {
+  const sessions = schedule.sessions.map((x) => JSON.stringify([
+    x.date, x.period, x.cls, x.kind, x.raw, x.code ?? '', x.suffix ?? '', x.text ?? '', x.note ?? '',
+  ])).sort()
+  const subjects = schedule.subjects.map((x) => JSON.stringify([
+    x.code, x.name, x.credits, x.totalPeriods, x.trainingPeriods, x.lt, x.tl, x.thN, x.thD,
+    x.bt, x.chd, x.selfStudy, x.exam, x.group, [...x.classes].sort(), [...x.lecturers].sort(),
+    [...x.assistants].sort(), x.note,
+  ])).sort()
+  return JSON.stringify([
+    schedule.meta.semester,
+    schedule.meta.approvedOn,
+    schedule.meta.firstDate,
+    schedule.meta.lastDate,
+    sessions,
+    subjects,
+    Object.entries(schedule.legend ?? {}).sort(([a], [b]) => a.localeCompare(b)),
+    [...schedule.warnings].sort(),
+    Object.entries(schedule.codeNames ?? {}).sort(([a], [b]) => a.localeCompare(b)),
+  ])
+}
+
+/**
+ * Gộp lịch đã được nhận diện riêng theo từng file. Chỉ khử bản trùng khi cùng định danh và
+ * toàn bộ dữ liệu lịch/danh mục giống hệt; nếu cùng định danh nhưng nội dung khác, giữ cả hai
+ * và trả về cảnh báo để người dùng quyết định, không tự ghi đè hoặc trộn bản cũ/mới.
+ */
+export function combineScheduleSets(sets: ScheduleSet[]): CombinedScheduleSets {
+  const schedules: ScheduleData[] = []
+  const groups = new Map<string, Array<{ schedule: ScheduleData; signature: string }>>()
+  const duplicates: ScheduleSetDuplicate[] = []
+  const conflicts: ScheduleSetConflict[] = []
+  const sourceName = (s: ScheduleData) => s.meta.sourceFile?.trim() || '(không rõ tên file)'
+
+  for (const imported of sets) {
+    for (const schedule of imported.schedules) {
+      const identity = scheduleImportIdentity(schedule)
+      const signature = scheduleImportSignature(schedule)
+      const group = groups.get(identity) ?? []
+      const exact = group.find((x) => x.signature === signature)
+      if (exact) {
+        duplicates.push({
+          unit: schedule.meta.unit || schedule.meta.gridSheet,
+          sheet: schedule.meta.gridSheet.trim(),
+          classes: [...schedule.classes],
+          keptSourceFile: sourceName(exact.schedule),
+          duplicateSourceFile: sourceName(schedule),
+        })
+        continue
+      }
+      if (group.length) {
+        conflicts.push({
+          unit: schedule.meta.unit || schedule.meta.gridSheet,
+          sheet: schedule.meta.gridSheet.trim(),
+          classes: [...schedule.classes],
+          firstSourceFile: sourceName(group[0]!.schedule),
+          otherSourceFile: sourceName(schedule),
+        })
+      }
+      group.push({ schedule, signature })
+      groups.set(identity, group)
+      schedules.push(schedule)
+    }
+  }
+  return { set: { version: 2, schedules }, duplicates, conflicts }
+}
+
 export interface DetectedSchedule {
   grid: string
   /** Các sheet danh mục được chọn tự động (tốt nhất trước; rỗng nếu không có sheet nào khớp). */
@@ -1519,6 +1622,7 @@ export function mergedSchedule(set: ScheduleSet): ScheduleData {
       version: 1,
       meta: {
         ...first.meta,
+        sourceFile: undefined,
         unit: units.join(', '),
         gridSheet: `${list.length} sheet lịch`,
         catalogSheet: `${list.length} sheet danh mục`,
@@ -1764,7 +1868,7 @@ export function buildMasterCatalog(set: ScheduleSet): MasterEntry[] {
   const seenCells = new Set<string>()
   for (const sc of set.schedules) {
     for (const x of sc.subjects) {
-      const key = [x.code, x.name, x.group, x.lecturers.join(','), x.assistants.join(','), x.totalPeriods, x.credits].join('|')
+      const key = [x.code, x.name, x.group, x.lecturers.join(','), x.assistants.join(','), x.totalPeriods, x.credits, x.sourceFile ?? ''].join('|')
       if (seenRows.has(key)) continue
       seenRows.add(key)
       const a = get(x.code)
@@ -1772,7 +1876,7 @@ export function buildMasterCatalog(set: ScheduleSet): MasterEntry[] {
       let n = a.names.get(k)
       if (!n) a.names.set(k, (n = { name: baseName(x.name), rows: 0, sheets: new Set() }))
       n.rows++
-      n.sheets.add(x.sheet.trim() || sc.meta.gridSheet.trim())
+      n.sheets.add(`${x.sheet.trim() || sc.meta.gridSheet.trim()}${x.sourceFile ? ` · ${x.sourceFile}` : ''}`)
       x.classes.forEach((c) => a.classes.add(c))
       if (x.credits != null) a.credits.add(x.credits)
       if (x.totalPeriods != null) a.periods.add(x.totalPeriods)

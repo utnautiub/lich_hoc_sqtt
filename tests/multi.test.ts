@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path'
 import {
   buildMasterCatalog,
   buildScheduleSet,
+  combineScheduleSets,
   classSubjects,
   findMakeupCandidates,
   detectSchedules,
@@ -39,6 +40,53 @@ const set: ScheduleSet = buildScheduleSet(
   '2026-10-16T00:00:00Z',
 )
 const sched = (grid: string) => set.schedules.find((s) => s.meta.gridSheet === grid)!
+
+test('màn hình nhập hỗ trợ nhiều workbook và kiểm tra lỗi độc lập theo từng file', () => {
+  const upload = readFileSync(join(dir, '../app/components/UploadPanel.vue'), 'utf-8')
+  assert.match(upload, /type="file" multiple/)
+  assert.match(upload, /async function handleFiles/)
+  assert.match(upload, /for \(const entry of added\)/)
+  assert.match(upload, /status: 'invalid'/)
+  assert.match(upload, /combineScheduleSets/)
+  assert.match(upload, /Không có chế độ tự ánh xạ file sai cấu trúc/)
+  assert.match(upload, /Kiểm tra trước khi áp dụng/)
+})
+
+test('gộp nhiều workbook: bỏ bản lịch trùng khớp hoàn toàn, giữ nguồn file', () => {
+  const first: ScheduleSet = {
+    version: 2,
+    schedules: set.schedules.map((schedule) => ({ ...schedule, meta: { ...schedule.meta, sourceFile: 'lich-tieu-doan-20.xlsx' } })),
+  }
+  const second: ScheduleSet = {
+    version: 2,
+    schedules: set.schedules.map((schedule) => ({ ...schedule, meta: { ...schedule.meta, sourceFile: 'ban-sao-lich-tieu-doan-20.xlsx' } })),
+  }
+  const merged = combineScheduleSets([first, second])
+  assert.equal(merged.set.schedules.length, set.schedules.length)
+  assert.equal(merged.duplicates.length, set.schedules.length)
+  assert.equal(merged.conflicts.length, 0)
+  assert.equal(merged.set.schedules[0]!.meta.sourceFile, 'lich-tieu-doan-20.xlsx')
+  assert.equal(merged.duplicates[0]!.duplicateSourceFile, 'ban-sao-lich-tieu-doan-20.xlsx')
+})
+
+test('gộp nhiều workbook: lịch cùng định danh nhưng dữ liệu khác phải giữ cả hai và báo xung đột', () => {
+  const original = set.schedules[0]!
+  const first = { ...original, meta: { ...original.meta, sourceFile: 'lich-goc.xlsx' } }
+  const changed = {
+    ...original,
+    meta: { ...original.meta, sourceFile: 'lich-cap-nhat.xlsx' },
+    sessions: original.sessions.map((session, index) => index === 0 ? { ...session, raw: `${session.raw}-changed` } : session),
+  }
+  const merged = combineScheduleSets([
+    { version: 2, schedules: [first] },
+    { version: 2, schedules: [changed] },
+  ])
+  assert.equal(merged.set.schedules.length, 2)
+  assert.equal(merged.duplicates.length, 0)
+  assert.equal(merged.conflicts.length, 1)
+  assert.equal(merged.conflicts[0]!.firstSourceFile, 'lich-goc.xlsx')
+  assert.equal(merged.conflicts[0]!.otherSourceFile, 'lich-cap-nhat.xlsx')
+})
 
 test('bỏ qua sheet ẩn, nhận đúng 8 sheet lịch và 6 sheet danh mục (kể cả danh mục cột "Mã")', () => {
   const det = detectSheets(sheets)
@@ -174,13 +222,16 @@ test('lớp TCM xuất hiện ở hai sheet lịch giống hệt nhau: giảng v
 })
 
 test('đóng gói/khôi phục: giữ nguyên toàn bộ ô và nhỏ hơn nhiều lần; đọc được định dạng cũ', () => {
-  const json = JSON.stringify(packSet(set))
-  assert.ok(json.length < JSON.stringify(set).length / 4, 'đóng gói phải nhỏ hơn ít nhất 4 lần')
+  const withSource: ScheduleSet = { version: 2, schedules: set.schedules.map((schedule) => ({ ...schedule, meta: { ...schedule.meta, sourceFile: 'lich-tieu-doan-20.xlsx' }, subjects: schedule.subjects.map((subject) => ({ ...subject, sourceFile: 'lich-tieu-doan-20.xlsx' })) })) }
+  const json = JSON.stringify(packSet(withSource))
+  assert.ok(json.length < JSON.stringify(withSource).length / 4, 'đóng gói phải nhỏ hơn ít nhất 4 lần')
   assert.ok(json.length < 2_000_000, 'phải nằm gọn trong giới hạn localStorage')
   const back = unpackSet(JSON.parse(json))!
   assert.equal(back.schedules.length, 8)
   back.schedules.forEach((b, i) => {
-    const a = set.schedules[i]!
+    const a = withSource.schedules[i]!
+    assert.equal(b.meta.sourceFile, 'lich-tieu-doan-20.xlsx')
+    assert.equal(b.subjects[0]?.sourceFile, 'lich-tieu-doan-20.xlsx')
     assert.deepEqual(b.sessions, a.sessions)
     assert.deepEqual(b.subjects, a.subjects)
     assert.deepEqual(b.days, a.days)

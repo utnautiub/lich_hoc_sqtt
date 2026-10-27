@@ -91,7 +91,7 @@ export default defineNuxtConfig({
       additionalManifestEntries: [
         {
           url: '/index.html',
-          revision: process.env.VERCEL_GIT_COMMIT_SHA || process.env.npm_package_version || '0.5.15',
+          revision: process.env.VERCEL_GIT_COMMIT_SHA || process.env.npm_package_version || '0.5.16',
         },
       ],
       globPatterns: ['**/*.{js,mjs,css,html,png,svg,ico,webmanifest,json,txt,woff,woff2,ttf,webp,jpg,jpeg,avif,wasm}'],

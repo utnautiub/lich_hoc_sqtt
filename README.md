@@ -1,9 +1,11 @@
 # Lịch huấn luyện — Nuxt + Tailwind CSS
 
-### Phiên bản 0.5.15 — sửa precache trên Vercel
-- Thêm `/index.html` vào Workbox `additionalManifestEntries`, tránh phụ thuộc thứ tự Nitro tạo file trong preset `vercel-static`.
-- Dùng commit SHA của Vercel làm revision để HTML được cập nhật khi deploy bản mới.
-- Script kiểm tra Service Worker xác minh cả navigation fallback và mục precache tường minh, không phụ thuộc một kiểu minify duy nhất.
+### Phiên bản 0.5.16 — nhập nhiều file Excel theo mẫu
+- Chọn/kéo thả nhiều workbook cùng lúc; mỗi file được kiểm tra độc lập và lỗi file này không làm mất các file hợp lệ.
+- Chỉ nhận workbook theo cấu trúc lịch hiện tại; không tự ánh xạ tệp sai mẫu.
+- Xem trước trước khi áp dụng; lịch trùng hoàn toàn được loại bỏ, lịch cùng đơn vị/sheet/lớp nhưng nội dung khác được cảnh báo.
+- Gắn tên workbook nguồn vào từng lịch để phân biệt các sheet trùng tên giữa nhiều file.
+- Giữ sửa lỗi precache `/index.html` và cấu hình output cho Vercel từ phiên bản 0.5.14–0.5.15.
 
 Web đọc file Excel **"TSQ – Lịch HK1 2026-2027 – ĐB7"** và cho phép:
 
@@ -48,10 +50,10 @@ Ghi chú:
 - Thư viện đọc Excel là SheetJS **0.20.3** cài từ `cdn.sheetjs.com` (bản `xlsx` trên npm là 0.18.5, có lỗ hổng đã biết). Chỉ cần mạng lúc `npm install`; khi chạy, thư viện đã được đóng gói cùng ứng dụng, **không tải gì từ CDN**. Muốn cố định hẳn: tải file `.tgz`, bỏ vào `vendor/` và đổi dependency thành `file:vendor/xlsx-0.20.3.tgz`.
 - Nếu sau này muốn dùng shadcn-vue CLI để sinh component, kiểm tra alias trong `components.json` và tránh tạo component trùng tên với các component đang có trong `app/components/`.
 
-## 3. Cách dùng và giao diện (bản 0.5.11 — hướng dẫn tương tác, ưu tiên điện thoại)
+## 3. Cách dùng và giao diện (bản 0.5.16 — hướng dẫn tương tác, ưu tiên điện thoại)
 
-1. Mở web → chọn/kéo file `.xlsx`. Ứng dụng liệt kê các lịch tìm thấy và tự ghép danh mục (chỉnh được).
-2. Chọn **Học viên** (đơn vị/sheet lịch → lớp), **Giảng viên** (gộp mọi sheet) hoặc **Cán bộ tiểu đoàn** (tổng hợp và ghi nhận kiểm tra cho các lớp).
+1. Mở web → chọn/kéo thả một hoặc nhiều file `.xlsx`, `.xlsm`, `.xls`. Mỗi file hiện kết quả hợp lệ/lỗi riêng; ứng dụng liệt kê các lịch tìm thấy và tự ghép danh mục (chỉnh được).
+2. Kiểm tra màn hình xem trước: file sai mẫu không được nhập; bản lịch trùng hoàn toàn sẽ được bỏ qua; các lịch cùng đơn vị/sheet/lớp nhưng nội dung khác nhau cần được đối chiếu trước khi xác nhận. Sau đó chọn **Học viên** (đơn vị/sheet lịch → lớp), **Giảng viên** (gộp mọi sheet) hoặc **Cán bộ tiểu đoàn** (tổng hợp và ghi nhận kiểm tra cho các lớp).
 3. Năm mục, thanh điều hướng **dưới cùng** trên điện thoại (trên máy tính ở thanh trên):
 
 | Mục | Có gì |
@@ -286,3 +288,12 @@ Sau khi đổi dependencies, hãy chạy `npm install`, sau đó `npm test` và 
 - Kem ngà: `#FFF8E5` — nền mặc định của ứng dụng.
 
 Chế độ Kem được chọn mặc định cho người dùng mới; người dùng vẫn có thể chọn Sáng, Tối hoặc Tự động trong Cài đặt.
+
+
+## Nhập nhiều file Excel (0.5.16)
+
+- Có thể chọn hoặc kéo thả nhiều file `.xlsx`, `.xlsm`, `.xls` trong cùng một lần; mỗi workbook được kiểm tra độc lập theo cấu trúc lịch hiện có.
+- File không hợp lệ được liệt kê riêng với lý do; không làm mất các file hợp lệ. Không có chế độ tự ánh xạ file khác cấu trúc.
+- Các sheet lịch giữ metadata `sourceFile` để phân biệt lịch cùng tên đến từ các workbook khác nhau.
+- Trước khi áp dụng, ứng dụng có màn hình xem trước; lịch trùng hoàn toàn được loại bỏ, lịch cùng đơn vị/sheet/lớp nhưng dữ liệu khác nhau được cảnh báo và giữ nguyên cho người dùng quyết định.
+- Workbook được đọc tuần tự để giảm áp lực bộ nhớ; dữ liệu chỉ xử lý trên thiết bị.

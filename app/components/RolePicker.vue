@@ -13,6 +13,8 @@ const lecturer = ref(props.profile.lecturer)
 const q = ref('')
 
 const current = computed(() => props.set.schedules[sched.value])
+const sourceFiles = computed(() => [...new Set(props.set.schedules.map((s) => s.meta.sourceFile).filter((x): x is string => !!x))])
+const dataCaption = computed(() => props.set.schedules.length > 1 ? `${props.set.schedules.length} lịch${sourceFiles.value.length ? ` từ ${sourceFiles.value.length} file` : ''}` : current.value?.meta.unit ?? '')
 const merged = computed(() => mergedSchedule(props.set))
 const lecturers = computed(() => lecturerNames(merged.value))
 const filtered = computed(() => {
@@ -42,7 +44,7 @@ function go() {
         <p class="mono text-xs text-muted-foreground">Fig. 1. Vai trò</p>
         <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Bạn là ai?</h1>
         <p class="mono mt-2 text-xs text-muted-foreground">
-          {{ set.schedules.length > 1 ? `${set.schedules.length} lịch trong file` : current?.meta.unit }}
+          {{ dataCaption }}
           <template v-if="merged.meta.firstDate"> · {{ formatVN(merged.meta.firstDate) }} – {{ formatVN(merged.meta.lastDate) }}</template>
         </p>
       </section>
@@ -91,7 +93,7 @@ function go() {
             <div class="grid gap-2 sm:grid-cols-2">
               <button
                 v-for="(s, i) in set.schedules"
-                :key="s.meta.gridSheet"
+                :key="`${i}|${s.meta.sourceFile ?? ''}|${s.meta.unit}|${s.meta.gridSheet}`"
                 type="button"
                 class="rounded-lg border p-3 text-left transition-colors"
                 :aria-pressed="sched === i"
@@ -100,6 +102,7 @@ function go() {
               >
                 <div class="font-medium">{{ s.meta.unit || 'Lịch' }}</div>
                 <div class="mono text-xs text-muted-foreground">{{ s.meta.gridSheet.trim() }} · {{ s.classes.length }} lớp</div>
+                <div v-if="s.meta.sourceFile" class="mt-1 break-all text-xs text-muted-foreground">Nguồn: {{ s.meta.sourceFile }}</div>
               </button>
             </div>
           </div>

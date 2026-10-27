@@ -63,7 +63,7 @@ const scheduleOptions = computed(() => [
   { value: 'all', label: `Tất cả đơn vị / lịch (${props.set.schedules.length})` },
   ...props.set.schedules.map((schedule, index) => ({
     value: String(index),
-    label: `${schedule.meta.unit || 'Chưa xác định đơn vị'} · ${schedule.meta.gridSheet.trim() || `Lịch ${index + 1}`}`,
+    label: `${schedule.meta.unit || 'Chưa xác định đơn vị'} · ${schedule.meta.gridSheet.trim() || `Lịch ${index + 1}`}${schedule.meta.sourceFile ? ` · ${schedule.meta.sourceFile}` : ''}`,
   })),
 ])
 const statusOptions = [
@@ -73,7 +73,7 @@ const statusOptions = [
 ]
 
 function makeScheduleKey(data: ScheduleData): string {
-  return `${data.meta.unit || 'unit'}|${data.meta.gridSheet || 'sheet'}`
+  return `${data.meta.unit || 'unit'}|${data.meta.gridSheet || 'sheet'}${data.meta.sourceFile ? `|${data.meta.sourceFile}` : ''}`
 }
 
 function entryId(row: ClassRow | DailyClassRow, date = selectedDate.value): string {
