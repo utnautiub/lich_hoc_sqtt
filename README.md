@@ -1,6 +1,6 @@
 # Lịch huấn luyện — Nuxt + Tailwind CSS
 
-### Phiên bản 0.5.14 — sửa precache trên Vercel
+### Phiên bản 0.5.15 — sửa precache trên Vercel
 - Thêm `/index.html` vào Workbox `additionalManifestEntries`, tránh phụ thuộc thứ tự Nitro tạo file trong preset `vercel-static`.
 - Dùng commit SHA của Vercel làm revision để HTML được cập nhật khi deploy bản mới.
 - Script kiểm tra Service Worker xác minh cả navigation fallback và mục precache tường minh, không phụ thuộc một kiểu minify duy nhất.
@@ -271,9 +271,18 @@ Sau khi đổi dependencies, hãy chạy `npm install`, sau đó `npm test` và 
 - Thêm kiểm thử để bảo đảm mọi điểm được hướng dẫn đều được gắn đúng selector trong giao diện.
 
 
-## 0.5.14 — vệ sinh cảnh báo build Vercel
+## 0.5.15 — vệ sinh cảnh báo build Vercel
 
 - Tập trung các type `ThemePref` và `FontScale` tại `app/utils/theme.ts`; composable dùng `import type` thay vì export lại, tránh cảnh báo Nuxt auto-import trùng tên.
 - Giới hạn Node.js trong major 22 (`>=22.12.0 <23`) để bản deploy không tự nhảy sang major mới ngoài dự kiến. Trong Vercel, chọn Node.js 22.x nếu phần cài đặt cho phép.
 - Vercel: giữ Build Command `npm run generate`; để Output Directory Override tắt khi Nuxt/Nitro đã tạo `.vercel/output/static`.
 - Nếu log báo `Unknown env config "cache-dir"`, xóa `NPM_CONFIG_CACHE_DIR` trong Project Settings → Environment Variables hoặc bỏ `cache-dir=...` khỏi `.npmrc`. npm dùng cấu hình `cache`, không phải `cache-dir`. Dự án không cần cấu hình cache riêng để build.
+
+
+## Nhận diện giao diện Trường Sĩ quan Thông tin
+
+- Đỏ truyền thống: `#C51F32` — nút chính, tab/trạng thái đang chọn và tiến trình.
+- Vàng tín hiệu: `#FFD72E` — vùng nhấn, focus và chi tiết cần chú ý.
+- Kem ngà: `#FFF8E5` — nền mặc định của ứng dụng.
+
+Chế độ Kem được chọn mặc định cho người dùng mới; người dùng vẫn có thể chọn Sáng, Tối hoặc Tự động trong Cài đặt.

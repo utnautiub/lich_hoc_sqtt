@@ -34,7 +34,7 @@ function go() {
 <template>
   <div class="min-h-screen">
     <header class="screen-line-b pt-[env(safe-area-inset-top)]">
-      <div class="frame mono flex h-12 items-center gap-2 px-4 text-sm font-semibold"><span class="text-lg leading-none">/</span>Lịch huấn luyện</div>
+      <div class="frame mono flex h-12 items-center gap-2 px-4 text-sm font-semibold"><span class="text-lg leading-none text-primary">/</span>Lịch huấn luyện</div>
     </header>
 
     <div class="frame min-h-[calc(100vh-3rem)] pb-28">
@@ -52,7 +52,7 @@ function go() {
         <button
           type="button"
           class="rounded-xl border p-4 text-left transition-colors"
-          :class="role === 'student' ? 'border-foreground bg-muted' : 'hover:bg-muted/50'"
+          :class="role === 'student' ? 'border-primary bg-accent/70 text-primary ring-1 ring-primary/15' : 'hover:bg-muted/50'"
           :aria-pressed="role === 'student'"
           @click="role = 'student'"
         >
@@ -63,7 +63,7 @@ function go() {
         <button
           type="button"
           class="rounded-xl border p-4 text-left transition-colors"
-          :class="role === 'lecturer' ? 'border-foreground bg-muted' : 'hover:bg-muted/50'"
+          :class="role === 'lecturer' ? 'border-primary bg-accent/70 text-primary ring-1 ring-primary/15' : 'hover:bg-muted/50'"
           :aria-pressed="role === 'lecturer'"
           @click="role = 'lecturer'"
         >
@@ -74,7 +74,7 @@ function go() {
         <button
           type="button"
           class="rounded-xl border p-4 text-left transition-colors"
-          :class="role === 'cadre' ? 'border-foreground bg-muted' : 'hover:bg-muted/50'"
+          :class="role === 'cadre' ? 'border-primary bg-accent/70 text-primary ring-1 ring-primary/15' : 'hover:bg-muted/50'"
           :aria-pressed="role === 'cadre'"
           @click="role = 'cadre'"
         >
@@ -95,7 +95,7 @@ function go() {
                 type="button"
                 class="rounded-lg border p-3 text-left transition-colors"
                 :aria-pressed="sched === i"
-                :class="sched === i ? 'border-foreground bg-muted' : 'hover:bg-muted/50'"
+                :class="sched === i ? 'border-primary bg-accent/70 text-primary ring-1 ring-primary/15' : 'hover:bg-muted/50'"
                 @click="chooseSchedule(i)"
               >
                 <div class="font-medium">{{ s.meta.unit || 'Lịch' }}</div>
@@ -122,7 +122,7 @@ function go() {
               :key="l.name"
               type="button"
               class="flex w-full items-center justify-between gap-2 border-b px-3 py-2.5 text-left text-sm last:border-b-0"
-              :class="lecturer === l.name ? 'bg-foreground text-background' : 'hover:bg-muted/50'"
+              :class="lecturer === l.name ? 'bg-primary text-primary-foreground' : 'hover:bg-muted/50'"
               @click="lecturer = l.name"
             >
               <span class="font-medium">{{ l.name }}</span>

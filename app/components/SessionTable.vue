@@ -154,7 +154,7 @@ function exportCsv() {
           :key="p.key"
           type="button"
           class="shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors"
-          :class="activePreset() === p.key ? 'border-foreground bg-foreground text-background' : 'bg-background text-muted-foreground hover:text-foreground'"
+          :class="activePreset() === p.key ? 'border-primary bg-primary text-primary-foreground' : 'bg-background text-muted-foreground hover:text-foreground'"
           @click="applyPreset(p.key)"
         >
           {{ p.label }}
@@ -181,7 +181,7 @@ function exportCsv() {
               :key="o.value"
               type="button"
               class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors"
-              :class="f.suffixes.includes(o.value) ? 'border-foreground bg-foreground text-background' : 'bg-background text-muted-foreground hover:text-foreground'"
+              :class="f.suffixes.includes(o.value) ? 'border-primary bg-primary text-primary-foreground' : 'bg-background text-muted-foreground hover:text-foreground'"
               @click="toggleSuffix(o.value)"
             >
               <i class="size-1.5 rounded-full" :class="suffixDot(o.value)" />{{ o.label }}

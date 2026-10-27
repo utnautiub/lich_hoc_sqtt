@@ -2,14 +2,14 @@
   "name": "lich-hoc-nuxt",
   "private": true,
   "type": "module",
-  "version": "0.5.14",
+  "version": "0.5.15",
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
     "generate": "nuxt generate && node scripts/check-offline-build.mjs",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "test": "node --experimental-strip-types --test tests/schedule-core.test.ts tests/multi.test.ts tests/features.test.ts tests/offline-config.test.ts tests/guide-tour.test.ts tests/theme-cycle.test.ts",
+    "test": "node --experimental-strip-types --test tests/schedule-core.test.ts tests/multi.test.ts tests/features.test.ts tests/offline-config.test.ts tests/guide-tour.test.ts tests/theme-cycle.test.ts tests/school-palette.test.ts",
     "preview:offline": "node scripts/serve-static.mjs"
   },
   "dependencies": {

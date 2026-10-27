@@ -2,77 +2,83 @@
  * Phong cách lấy cảm hứng từ chanhdai.com: đơn sắc, đường kẻ mảnh, họa tiết sọc chéo, chữ Geist,
  * nhãn/số liệu dạng mono. Ghi đè các biến chuẩn của shadcn nên vẫn đúng dù `shadcn-vue init` đã ghi đè tailwind.css.
  *
- *  - Sáng: trắng + đen mềm, đường kẻ xám nhạt.
- *  - Dịu mắt (warm): nền kem ấm, đường kẻ nâu nhạt — đọc lâu đỡ mỏi.
- *  - Tối: nền gần đen, chữ xám sáng (không dùng trắng thuần).
+ *  - Sáng: nền sáng, đỏ thương hiệu và các điểm nhấn vàng.
+ *  - Kem: nền kem ngà #FFF8E5, đỏ truyền thống #C51F32, vàng tín hiệu #FFD72E.
+ *  - Tối: nền than ấm, chữ kem, điểm nhấn vàng để giữ độ tương phản.
  */
 :root {
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
-  --background: oklch(0.995 0 0);
-  --foreground: oklch(0.205 0 0);
-  --card: oklch(0.995 0 0);
-  --card-foreground: oklch(0.205 0 0);
-  --popover: oklch(0.995 0 0);
-  --popover-foreground: oklch(0.205 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.965 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.965 0 0);
-  --muted-foreground: oklch(0.5 0 0);
-  --accent: oklch(0.955 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.915 0 0);
-  --input: oklch(0.89 0 0);
-  --ring: oklch(0.65 0 0);
+  /* Bộ nhận diện Trường Sĩ quan Thông tin */
+  --brand-red: #C51F32;
+  --signal-yellow: #FFD72E;
+  --ivory: #FFF8E5;
+
+  /* Sáng: nền ngà sáng, đỏ thương hiệu là màu hành động chính. */
+  --background: #FFFDFA;
+  --foreground: #35191D;
+  --card: #FFFFFF;
+  --card-foreground: #35191D;
+  --popover: #FFFFFF;
+  --popover-foreground: #35191D;
+  --primary: var(--brand-red);
+  --primary-foreground: var(--ivory);
+  --secondary: #F5E8E3;
+  --secondary-foreground: #76202D;
+  --muted: #F5EFE8;
+  --muted-foreground: #705D59;
+  --accent: #FFF0B2;
+  --accent-foreground: #5D1723;
+  --destructive: #A91B2E;
+  --border: #E7D9D0;
+  --input: #DCCAC0;
+  --ring: var(--brand-red);
   --radius: 0.625rem;
   --edge: var(--border);
 }
 
+/* Kem ngà: chế độ mặc định của lịch, gần với màu nền người dùng đã quen. */
 .warm {
-  --background: oklch(0.965 0.02 88);
-  --foreground: oklch(0.28 0.03 60);
-  --card: oklch(0.975 0.018 88);
-  --card-foreground: oklch(0.28 0.03 60);
-  --popover: oklch(0.975 0.018 88);
-  --popover-foreground: oklch(0.28 0.03 60);
-  --primary: oklch(0.3 0.04 60);
-  --primary-foreground: oklch(0.97 0.015 88);
-  --secondary: oklch(0.935 0.026 86);
-  --secondary-foreground: oklch(0.3 0.035 60);
-  --muted: oklch(0.935 0.026 86);
-  --muted-foreground: oklch(0.52 0.035 65);
-  --accent: oklch(0.925 0.03 86);
-  --accent-foreground: oklch(0.3 0.035 60);
-  --border: oklch(0.875 0.032 84);
-  --input: oklch(0.855 0.036 84);
-  --ring: oklch(0.62 0.05 70);
+  --background: var(--ivory);
+  --foreground: #3C2022;
+  --card: #FFFDF5;
+  --card-foreground: #3C2022;
+  --popover: #FFFDF5;
+  --popover-foreground: #3C2022;
+  --primary: var(--brand-red);
+  --primary-foreground: var(--ivory);
+  --secondary: #F5E9D5;
+  --secondary-foreground: #74202B;
+  --muted: #F1E7D4;
+  --muted-foreground: #71594E;
+  --accent: #FFE99A;
+  --accent-foreground: #5D1723;
+  --border: #E2CFB1;
+  --input: #D4BC98;
+  --ring: var(--brand-red);
 }
 
 .dark {
-  --background: oklch(0.165 0 0);
-  --foreground: oklch(0.93 0 0);
-  --card: oklch(0.165 0 0);
-  --card-foreground: oklch(0.93 0 0);
-  --popover: oklch(0.2 0 0);
-  --popover-foreground: oklch(0.93 0 0);
-  --primary: oklch(0.93 0 0);
-  --primary-foreground: oklch(0.2 0 0);
-  --secondary: oklch(0.235 0 0);
-  --secondary-foreground: oklch(0.93 0 0);
-  --muted: oklch(0.235 0 0);
-  --muted-foreground: oklch(0.7 0 0);
-  --accent: oklch(0.26 0 0);
-  --accent-foreground: oklch(0.93 0 0);
-  --destructive: oklch(0.7 0.17 22);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.55 0 0);
+  --background: #171315;
+  --foreground: var(--ivory);
+  --card: #21191B;
+  --card-foreground: var(--ivory);
+  --popover: #281D20;
+  --popover-foreground: var(--ivory);
+  --primary: var(--brand-red);
+  --primary-foreground: var(--ivory);
+  --secondary: #34252A;
+  --secondary-foreground: var(--ivory);
+  --muted: #2A2023;
+  --muted-foreground: #D0BFC0;
+  --accent: #4B3C1C;
+  --accent-foreground: var(--signal-yellow);
+  --destructive: #EF5365;
+  --border: #493438;
+  --input: #5B3C42;
+  --ring: var(--signal-yellow);
 }
-
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -134,10 +140,11 @@ body {
 
 /* Ô trong biểu đồ nhiệt học kỳ */
 .heat-0 { background: var(--muted); }
-.heat-1 { background: color-mix(in oklab, var(--foreground) 22%, transparent); }
-.heat-2 { background: color-mix(in oklab, var(--foreground) 42%, transparent); }
-.heat-3 { background: color-mix(in oklab, var(--foreground) 66%, transparent); }
-.heat-4 { background: var(--foreground); }
+.heat-1 { background: color-mix(in oklab, var(--brand-red) 18%, var(--background)); }
+.heat-2 { background: color-mix(in oklab, var(--brand-red) 40%, var(--background)); }
+.heat-3 { background: color-mix(in oklab, var(--brand-red) 68%, var(--background)); }
+.heat-4 { background: var(--brand-red); }
+.heatmap-cell:focus-visible { outline: 2px solid var(--signal-yellow); outline-offset: 2px; }
 
 /* Màn hình cảm ứng: giữ chiều cao tối thiểu cho controls chưa khai báo kích thước.
    Các class h-* / size-* phải được tôn trọng để tránh nút bị kéo giãn lệch hàng. */
@@ -179,9 +186,14 @@ body {
 /* Viền của các nút dạng outline cần đủ rõ ở cả nền trắng, kem và tối. */
 [data-slot='button'].border-input,
 button.border-input {
-  border-color: color-mix(in oklab, var(--foreground) 18%, var(--border));
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 7%, transparent);
+  border-color: color-mix(in oklab, var(--brand-red) 20%, var(--border));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--brand-red) 6%, transparent);
 }
+
+/* Nhận diện thương hiệu: các vùng đang chọn dùng đỏ, focus/điểm nhấn dùng vàng tín hiệu. */
+.brand-accent { color: var(--brand-red); }
+.brand-highlight { background: color-mix(in oklab, var(--signal-yellow) 32%, var(--background)); }
+.brand-focus:focus-visible { outline: 2px solid var(--signal-yellow); outline-offset: 3px; }
 
 
 /* Checkbox tự vẽ để khớp chủ đề sáng/kem/tối và có trạng thái focus rõ ràng. */

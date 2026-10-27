@@ -75,7 +75,7 @@ onBeforeUnmount(() => {
             <dt class="mono text-xs text-muted-foreground">TIẾN ĐỘ</dt>
             <dd class="font-medium">
               <span class="mono">Buổi {{ ord.index }}/{{ ord.total }}</span>
-              <div class="mt-1.5 h-1 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-foreground" :style="{ width: Math.round((ord.index / ord.total) * 100) + '%' }" /></div>
+              <div class="mt-1.5 h-1 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-primary" :style="{ width: Math.round((ord.index / ord.total) * 100) + '%' }" /></div>
             </dd>
           </template>
           <template v-if="nextOne">

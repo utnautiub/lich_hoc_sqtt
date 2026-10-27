@@ -3,11 +3,11 @@ import { nextTheme, type FontScale, type ThemePref } from '~/utils/theme'
 const KEY = 'lichhoc:theme'
 const KEY_SCALE = 'lichhoc:scale'
 const SCALE_PCT: Record<FontScale, string> = { sm: '93.75%', md: '100%', lg: '112.5%' }
-const BAR: Record<string, string> = { light: '#f7f5f0', warm: '#f3e9d2', dark: '#1d2230' }
+const BAR: Record<string, string> = { light: '#FFFDFA', warm: '#FFF8E5', dark: '#171315' }
 
-/** Giao diện: Sáng / Dịu mắt (kem ấm) / Tối / Theo hệ thống, và cỡ chữ 3 mức. Lưu trong localStorage. */
+/** Giao diện theo màu Trường Sĩ quan Thông tin: Sáng / Kem ngà / Tối / Tự động. Mặc định Kem. */
 export function useTheme() {
-  const pref = useState<ThemePref>('lichhoc-theme', () => 'system')
+  const pref = useState<ThemePref>('lichhoc-theme', () => 'warm')
   const scale = useState<FontScale>('lichhoc-scale', () => 'md')
   const isDark = useState<boolean>('lichhoc-theme-dark', () => false)
 

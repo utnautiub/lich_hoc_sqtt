@@ -13,11 +13,11 @@ const emit = defineEmits<{ (e: 'update:tab', v: TabKey): void }>()
         <button
           type="button"
           class="relative flex min-w-0 w-full flex-col items-center gap-1 px-0.5 pb-2 pt-2.5 text-[11px] leading-tight transition-colors sm:text-xs"
-          :class="tab === n.value ? 'font-medium text-foreground' : 'text-muted-foreground'"
+          :class="tab === n.value ? 'font-semibold text-primary' : 'text-muted-foreground'"
           :aria-current="tab === n.value ? 'page' : undefined"
           @click="emit('update:tab', n.value)"
         >
-          <span v-if="tab === n.value" class="absolute inset-x-5 -top-px h-0.5 rounded-full bg-foreground" />
+          <span v-if="tab === n.value" class="absolute inset-x-5 -top-px h-0.5 rounded-full bg-primary" />
           <component :is="n.icon" class="size-5" :stroke-width="tab === n.value ? 2.25 : 1.75" />
           {{ n.label }}
         </button>

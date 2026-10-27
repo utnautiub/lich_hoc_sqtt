@@ -66,7 +66,7 @@ function parts(s: Subject): string {
         </dl>
 
         <div v-if="r.p.total" class="space-y-1.5">
-          <div class="h-1 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-foreground" :style="{ width: r.pct + '%' }" /></div>
+          <div class="h-1 overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full bg-primary" :style="{ width: r.pct + '%' }" /></div>
           <div class="mono flex flex-wrap justify-between gap-x-3 text-xs">
             <span><b>{{ r.p.done }}</b>/{{ r.p.total }} buổi · {{ r.pct }}%</span>
             <span class="text-muted-foreground">{{ r.p.next ? 'Kế tiếp: ' + formatVN(r.p.next) : 'Đã hết buổi' }}</span>

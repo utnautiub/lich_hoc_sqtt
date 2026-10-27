@@ -11,7 +11,7 @@ const emit = defineEmits<{ (e: 'update:tab', v: TabKey): void; (e: 'search'): vo
   <header class="screen-line-b sticky top-0 z-30 bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur print:hidden">
     <div class="frame flex h-12 items-center gap-3 px-4">
       <button type="button" class="mono -ml-1 flex items-center gap-2 text-sm font-semibold" aria-label="Về trang Hôm nay" @click="emit('update:tab', 'home')">
-        <span class="text-lg leading-none">/</span>
+        <span class="text-lg leading-none text-primary">/</span>
         <span class="hidden sm:inline">Lịch huấn luyện</span>
       </button>
       <span class="mono min-w-0 flex-1 truncate text-xs text-muted-foreground">{{ mode === 'student' ? 'Học viên' : 'Giảng viên' }} · {{ who }}</span>
@@ -22,7 +22,7 @@ const emit = defineEmits<{ (e: 'update:tab', v: TabKey): void; (e: 'search'): vo
           :key="n.value"
           type="button"
           class="rounded-md px-2.5 py-1 text-sm transition-colors"
-          :class="tab === n.value ? 'font-medium text-foreground' : 'text-muted-foreground hover:text-foreground'"
+          :class="tab === n.value ? 'bg-accent/70 font-semibold text-primary' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'"
           :aria-current="tab === n.value ? 'page' : undefined"
           @click="emit('update:tab', n.value)"
         >

@@ -105,7 +105,7 @@ async function share() {
           role="option"
           :aria-selected="d.date === date"
           class="flex w-[3.25rem] shrink-0 snap-start flex-col items-center rounded-lg border py-1.5 transition-colors"
-          :class="[d.date === date ? 'border-foreground bg-foreground text-background' : 'bg-background hover:bg-muted/60', d.date === today && d.date !== date ? 'ring-1 ring-foreground/40' : '']"
+          :class="[d.date === date ? 'border-primary bg-primary text-primary-foreground' : 'bg-background hover:bg-muted/60', d.date === today && d.date !== date ? 'ring-1 ring-primary/50' : '']"
           @click="choose(d.date)"
         >
           <span class="mono text-xs" :class="d.date === date ? 'text-background/70' : 'text-muted-foreground'">{{ d.wd }}</span>

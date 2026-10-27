@@ -6,47 +6,49 @@
 /* Biến màu theo chuẩn shadcn-vue (nền neutral). `npx shadcn-vue@latest init` có thể ghi đè phần này. */
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.34 0.12 264);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --brand-red: #C51F32;
+  --signal-yellow: #FFD72E;
+  --ivory: #FFF8E5;
+  --background: #FFFDFA;
+  --foreground: #35191D;
+  --card: #FFFFFF;
+  --card-foreground: #35191D;
+  --popover: #FFFFFF;
+  --popover-foreground: #35191D;
+  --primary: var(--brand-red);
+  --primary-foreground: var(--ivory);
+  --secondary: #F5E8E3;
+  --secondary-foreground: #76202D;
+  --muted: #F5EFE8;
+  --muted-foreground: #705D59;
+  --accent: #FFF0B2;
+  --accent-foreground: #5D1723;
+  --destructive: #A91B2E;
+  --border: #E7D9D0;
+  --input: #DCCAC0;
+  --ring: var(--brand-red);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.72 0.13 264);
-  --primary-foreground: oklch(0.18 0.03 264);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --background: #171315;
+  --foreground: var(--ivory);
+  --card: #21191B;
+  --card-foreground: var(--ivory);
+  --popover: #281D20;
+  --popover-foreground: var(--ivory);
+  --primary: var(--brand-red);
+  --primary-foreground: var(--ivory);
+  --secondary: #34252A;
+  --secondary-foreground: var(--ivory);
+  --muted: #2A2023;
+  --muted-foreground: #D0BFC0;
+  --accent: #4B3C1C;
+  --accent-foreground: var(--signal-yellow);
+  --destructive: #EF5365;
+  --border: #493438;
+  --input: #5B3C42;
+  --ring: var(--signal-yellow);
 }
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

@@ -181,7 +181,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPoin
           class="flex h-9 min-h-0 items-center justify-center rounded-md border border-transparent text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-25"
           :class="[
             cell.inMonth ? '' : 'text-muted-foreground/50',
-            cell.value === modelValue ? 'border-foreground bg-foreground font-semibold text-background hover:bg-foreground' : '',
+            cell.value === modelValue ? 'border-primary bg-primary font-semibold text-primary-foreground hover:bg-primary' : '',
             cell.value === localToday() && cell.value !== modelValue ? 'border-input font-semibold' : '',
           ]"
           :disabled="cell.disabled"

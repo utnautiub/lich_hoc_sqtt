@@ -21,7 +21,7 @@ const masterOpen = ref(false)
 
 const THEMES: Array<{ v: ThemePref; label: string; hint: string }> = [
   { v: 'light', label: 'Sáng', hint: 'Trắng, chữ đen mềm' },
-  { v: 'warm', label: 'Kem', hint: 'Nền kem ấm, dịu mắt' },
+  { v: 'warm', label: 'Kem', hint: 'Kem ngà · đỏ truyền thống · vàng tín hiệu' },
   { v: 'dark', label: 'Tối', hint: 'Nền gần đen' },
   { v: 'system', label: 'Tự động', hint: 'Theo điện thoại' },
 ]
@@ -76,7 +76,7 @@ function setTime(p: string, v: string) {
       <Button variant="outline" class="min-h-11" @click="emit('guide')"><CircleHelp class="mr-1.5 size-4" />Hướng dẫn sử dụng</Button>
     </header>
 
-    <AccordionCard title="Hiển thị" hint="Màu nền và cỡ chữ cho dễ nhìn" open>
+    <AccordionCard title="Hiển thị" hint="Màu Trường Sĩ quan Thông tin và cỡ chữ dễ nhìn" open>
       <div class="space-y-2">
         <div class="mono text-xs text-muted-foreground">GIAO DIỆN</div>
         <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -85,7 +85,7 @@ function setTime(p: string, v: string) {
             :key="t.v"
             type="button"
             class="rounded-lg border p-3 text-left transition-colors"
-            :class="pref === t.v ? 'border-foreground bg-muted' : 'hover:bg-muted/50'"
+            :class="pref === t.v ? 'border-primary bg-accent/70 text-primary shadow-sm ring-1 ring-primary/15' : 'hover:bg-muted/50'"
             :aria-pressed="pref === t.v"
             @click="setTheme(t.v)"
           >
@@ -102,7 +102,7 @@ function setTime(p: string, v: string) {
             :key="z.v"
             type="button"
             class="rounded-lg border py-2 font-medium transition-colors"
-            :class="[z.cls, scale === z.v ? 'border-foreground bg-muted' : 'hover:bg-muted/50']"
+            :class="[z.cls, scale === z.v ? 'border-primary bg-accent/70 text-primary shadow-sm ring-1 ring-primary/15' : 'hover:bg-muted/50']"
             :aria-pressed="scale === z.v"
             @click="setScale(z.v)"
           >
@@ -176,7 +176,7 @@ function setTime(p: string, v: string) {
           </p>
         </div>
         <div v-if="install.cacheBusy.value" class="h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Tiến trình chuẩn bị offline" :aria-valuenow="install.cacheProgress.value" aria-valuemin="0" aria-valuemax="100">
-          <div class="h-full rounded-full bg-foreground transition-[width] duration-300" :style="{ width: `${install.cacheProgress.value}%` }" />
+          <div class="h-full rounded-full bg-primary transition-[width] duration-300" :style="{ width: `${install.cacheProgress.value}%` }" />
         </div>
         <p v-if="install.cachedAssetCount.value > 0" class="mono text-xs text-muted-foreground">Đã phát hiện {{ install.cachedAssetCount.value }} tài nguyên trong precache của ứng dụng.</p>
       </div>

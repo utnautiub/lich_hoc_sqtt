@@ -220,7 +220,7 @@ onBeforeUnmount(() => {
       <div class="fixed z-[1000]" :style="spotlightStyle" aria-hidden="true" />
       <section
         ref="cardEl"
-        class="fixed z-[1001] overflow-y-auto rounded-2xl border-2 border-amber-900/20 bg-card p-5 text-card-foreground shadow-2xl sm:p-6"
+        class="fixed z-[1001] overflow-y-auto rounded-2xl border-2 border-primary/30 bg-card p-5 text-card-foreground shadow-2xl sm:p-6"
         :style="cardStyle"
         role="dialog"
         aria-modal="true"
@@ -232,15 +232,15 @@ onBeforeUnmount(() => {
           <button type="button" class="flex size-11 shrink-0 items-center justify-center rounded-lg border border-border hover:bg-muted" aria-label="Bỏ qua hướng dẫn" @click="closeTour"><X class="size-5" /></button>
         </div>
         <div class="mb-3 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" :aria-valuenow="index + 1" :aria-valuemin="1" :aria-valuemax="roleSteps.length" :aria-label="`Bước ${index + 1} trên ${roleSteps.length}`">
-          <div class="h-full rounded-full bg-amber-800 transition-[width] duration-300 dark:bg-amber-300" :style="{ width: `${((index + 1) / roleSteps.length) * 100}%` }" />
+          <div class="h-full rounded-full bg-primary transition-[width] duration-300" :style="{ width: `${((index + 1) / roleSteps.length) * 100}%` }" />
         </div>
         <p class="mono mb-1 text-xs text-muted-foreground">BƯỚC {{ index + 1 }} / {{ roleSteps.length }}</p>
         <h2 id="guide-title" class="text-xl font-bold leading-snug sm:text-2xl">{{ current.title }}</h2>
         <p id="guide-body" class="mt-3 text-base leading-relaxed sm:text-lg">{{ current.body }}</p>
-        <p v-if="current.tip" class="mt-3 rounded-lg border border-amber-800/25 bg-amber-50 px-3 py-2.5 text-sm leading-relaxed text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">{{ current.tip }}</p>
+        <p v-if="current.tip" class="mt-3 rounded-lg border border-[var(--signal-yellow)] bg-accent px-3 py-2.5 text-sm leading-relaxed text-accent-foreground">{{ current.tip }}</p>
         <div class="mt-5 grid grid-cols-2 gap-2">
           <button type="button" class="flex min-h-12 items-center justify-center gap-1 rounded-lg border border-border px-3 text-base font-semibold hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40" :disabled="!canGoBack" @click="back"><ChevronLeft class="size-5" />Quay lại</button>
-          <button type="button" class="flex min-h-12 items-center justify-center gap-1 rounded-lg border border-foreground bg-foreground px-3 text-base font-semibold text-background hover:opacity-90" @click="next">{{ isLast ? 'Hoàn tất' : 'Tiếp theo' }}<Check v-if="isLast" class="size-5" /><ChevronRight v-else class="size-5" /></button>
+          <button type="button" class="flex min-h-12 items-center justify-center gap-1 rounded-lg border border-primary bg-primary px-3 text-base font-semibold text-primary-foreground hover:opacity-90" @click="next">{{ isLast ? 'Hoàn tất' : 'Tiếp theo' }}<Check v-if="isLast" class="size-5" /><ChevronRight v-else class="size-5" /></button>
         </div>
         <button type="button" class="mt-3 min-h-11 w-full rounded-lg px-3 text-base text-muted-foreground underline decoration-dotted underline-offset-4 hover:bg-muted" @click="closeTour">Bỏ qua hướng dẫn</button>
       </section>

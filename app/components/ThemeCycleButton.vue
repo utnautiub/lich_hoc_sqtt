@@ -12,7 +12,7 @@ const accessibleLabel = computed(() => `Giao diện hiện tại: ${currentLabel
   <Button
     variant="outline"
     size="sm"
-    class="h-9 shrink-0 gap-1.5 px-2.5"
+    class="h-9 shrink-0 gap-1.5 border-primary/25 px-2.5 text-primary hover:bg-accent hover:text-primary"
     :aria-label="accessibleLabel"
     :title="accessibleLabel"
     @click="toggle"

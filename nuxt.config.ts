@@ -28,7 +28,7 @@ export default defineNuxtConfig({
       title: 'Lịch huấn luyện',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'theme-color', content: '#f5eddc' },
+        { name: 'theme-color', content: '#FFF8E5' },
         { name: 'description', content: 'Xem lịch học, thời khóa biểu, quản lý lớp và ghi nhận kiểm tra từ file Excel lịch huấn luyện.' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
         { name: 'mobile-web-app-capable', content: 'yes' },
@@ -38,7 +38,7 @@ export default defineNuxtConfig({
       script: [
         {
           // đặt chế độ sáng/tối trước khi vẽ trang để không bị chớp
-          innerHTML: `try{var d=document.documentElement,t=localStorage.getItem('lichhoc:theme'),z=localStorage.getItem('lichhoc:scale');if(t==='dark'||(t!=='light'&&t!=='warm'&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(t==='warm')d.classList.add('warm');if(z==='sm')d.style.fontSize='93.75%';else if(z==='lg')d.style.fontSize='112.5%'}catch(e){}`,
+          innerHTML: `try{var d=document.documentElement,t=localStorage.getItem('lichhoc:theme')||'warm',z=localStorage.getItem('lichhoc:scale');if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(t==='warm')d.classList.add('warm');if(z==='sm')d.style.fontSize='93.75%';else if(z==='lg')d.style.fontSize='112.5%'}catch(e){document.documentElement.classList.add('warm')}`,
           tagPosition: 'head',
         },
       ],
@@ -73,8 +73,8 @@ export default defineNuxtConfig({
       orientation: 'any',
       start_url: '/',
       scope: '/',
-      theme_color: '#f5eddc',
-      background_color: '#f5eddc',
+      theme_color: '#C51F32',
+      background_color: '#FFF8E5',
       icons: [
         { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
         { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -91,7 +91,7 @@ export default defineNuxtConfig({
       additionalManifestEntries: [
         {
           url: '/index.html',
-          revision: process.env.VERCEL_GIT_COMMIT_SHA || process.env.npm_package_version || '0.5.14',
+          revision: process.env.VERCEL_GIT_COMMIT_SHA || process.env.npm_package_version || '0.5.15',
         },
       ],
       globPatterns: ['**/*.{js,mjs,css,html,png,svg,ico,webmanifest,json,txt,woff,woff2,ttf,webp,jpg,jpeg,avif,wasm}'],

@@ -25,7 +25,7 @@ test('the visible theme cycle button is used in both main headers and settings n
   ])
   assert.match(header, /<ThemeCycleButton\s*\/>/)
   assert.match(cadre, /<ThemeCycleButton\s*\/>/)
-  assert.match(settings, /label: 'Kem', hint: 'Nền kem ấm, dịu mắt'/)
+  assert.match(settings, /label: 'Kem', hint: 'Kem ngà · đỏ truyền thống · vàng tín hiệu'/)
   assert.match(button, /{{ currentLabel }}/)
   assert.match(button, /:aria-label="accessibleLabel"/)
 })

@@ -441,7 +441,7 @@ function formatCheckedAt(value?: string): string {
                 </label>
                 <div class="mt-2 flex flex-wrap justify-end gap-2">
                   <button type="button" class="flex h-9 items-center gap-1.5 rounded-md border border-input px-3 text-sm shadow-sm hover:bg-accent" @click="expandedNotes[entryId(row)] = false"><X class="size-3.5" />Đóng</button>
-                  <button type="button" class="flex h-9 items-center gap-1.5 rounded-md border border-foreground bg-foreground px-3 text-sm font-medium text-background shadow-sm hover:opacity-90" @click="saveNote(row)"><Check class="size-3.5" />Lưu ghi chú</button>
+                  <button type="button" class="flex h-9 items-center gap-1.5 rounded-md border border-primary bg-primary px-3 text-sm font-medium text-primary-foreground shadow-sm hover:opacity-90" @click="saveNote(row)"><Check class="size-3.5" />Lưu ghi chú</button>
                 </div>
               </div>
               <p v-else-if="getRecord(row).note" class="mt-3 whitespace-pre-wrap rounded-md bg-muted/40 px-3 py-2 text-sm">{{ getRecord(row).note }}</p>

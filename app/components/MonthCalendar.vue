@@ -60,7 +60,7 @@ function go(d: number) {
         class="relative flex h-[3.75rem] min-h-0 flex-col items-center border-b border-r p-1 text-xs transition-colors last:border-r-0 sm:h-[4.5rem]"
         :class="[
           c.event && !c.sessions && c.inMonth && c.inRange ? 'hatch' : '',
-          c.date === selected ? 'bg-foreground text-background' : c.sessions || c.event ? 'hover:bg-muted/50' : '',
+          c.date === selected ? 'bg-primary text-primary-foreground' : c.sessions || c.event ? 'hover:bg-muted/50' : '',
           !c.inMonth ? 'bg-muted/30 text-transparent' : !c.inRange ? 'opacity-40' : '',
         ]"
         :aria-label="c.date"

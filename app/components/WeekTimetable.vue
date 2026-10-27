@@ -115,7 +115,7 @@ function dayCodes(date: string): string[] {
           :key="d"
           type="button"
           class="flex flex-col items-center rounded-lg border py-1.5 transition-colors"
-          :class="[d === selectedDay ? 'border-foreground bg-foreground text-background' : 'bg-background', d === today && d !== selectedDay ? 'ring-1 ring-foreground/40' : '']"
+          :class="[d === selectedDay ? 'border-primary bg-primary text-primary-foreground' : 'bg-background', d === today && d !== selectedDay ? 'ring-1 ring-primary/50' : '']"
           @click="selectedDay = d"
         >
           <span class="mono text-xs" :class="d === selectedDay ? 'text-background/70' : 'text-muted-foreground'">{{ ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][weekdayIndex(d)] }}</span>

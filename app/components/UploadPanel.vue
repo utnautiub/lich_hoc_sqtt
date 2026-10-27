@@ -126,13 +126,13 @@ function onDrop(ev: DragEvent) {
             </p>
           </div>
           <div v-if="install.cacheBusy.value" class="h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Tiến trình chuẩn bị offline" :aria-valuenow="install.cacheProgress.value" aria-valuemin="0" aria-valuemax="100">
-            <div class="h-full rounded-full bg-foreground transition-[width] duration-300" :style="{ width: `${install.cacheProgress.value}%` }" />
+            <div class="h-full rounded-full bg-primary transition-[width] duration-300" :style="{ width: `${install.cacheProgress.value}%` }" />
           </div>
           <p v-if="install.cachedAssetCount.value > 0" class="mono text-center text-xs text-muted-foreground">{{ install.cachedAssetCount.value }} tài nguyên đã có trong cache ứng dụng.</p>
         </div>
         <div
           class="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed p-9 text-center transition-colors"
-          :class="dragging ? 'border-foreground bg-muted' : 'hover:bg-muted/50'"
+          :class="dragging ? 'border-primary bg-accent/50 ring-2 ring-primary/15' : 'hover:bg-muted/50'"
           role="button"
           tabindex="0"
           @click="pick"
@@ -172,7 +172,7 @@ function onDrop(ev: DragEvent) {
                   :key="c.catalog"
                   type="button"
                   class="mono rounded-md border px-2 py-1 text-xs transition-colors"
-                  :class="r.chosen.includes(c.catalog) ? 'border-foreground bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'"
+                  :class="r.chosen.includes(c.catalog) ? 'border-primary bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'"
                   @click="toggleCatalog(r, c.catalog)"
                 >
                   {{ c.catalog.replace('Danh mục ', '') }} · {{ pct(c.coverage) }}

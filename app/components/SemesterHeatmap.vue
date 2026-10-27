@@ -170,7 +170,7 @@ function periodList(items: ViewSession[]): string {
             type="button"
             data-compact
             class="heatmap-cell"
-            :class="[`heat-${cell.level}`, cell.eventOnly ? 'border border-dashed border-muted-foreground/60 bg-transparent!' : '', cell.date === today ? 'ring-1 ring-foreground ring-offset-1 ring-offset-background' : '']"
+            :class="[`heat-${cell.level}`, cell.eventOnly ? 'border border-dashed border-muted-foreground/60 bg-transparent!' : '', cell.date === today ? 'ring-1 ring-primary ring-offset-1 ring-offset-background' : '']"
             :title="title(cell)"
             :aria-label="title(cell)"
             :aria-describedby="activeDate === cell.date ? 'heatmap-day-preview' : undefined"
